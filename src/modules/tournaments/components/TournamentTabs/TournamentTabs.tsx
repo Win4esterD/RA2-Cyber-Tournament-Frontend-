@@ -5,13 +5,15 @@ import { useState } from 'react';
 
 export function TournamentTabs() {
   const [selectedIndex, setSelectedIndex] = useState(0);
-  console.log("Sello");
 
   return (
-    <Tabs selectedIndex={selectedIndex}>
+    <Tabs
+      selectedIndex={selectedIndex}
+      onSelect={(index: number) => setSelectedIndex(index)}
+    >
       <TabList>
-        <Tab onClick={() => setSelectedIndex(0)}>Title 1</Tab>
-        <Tab onClick={() => setSelectedIndex(1)}>Title 2</Tab>
+        <Tab>Title 1</Tab>
+        <Tab>Title 2</Tab>
       </TabList>
 
       <TabPanel>
