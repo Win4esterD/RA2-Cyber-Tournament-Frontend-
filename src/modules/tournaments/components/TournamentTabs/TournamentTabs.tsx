@@ -10,8 +10,12 @@ import {
   LuMessageSquare,
 } from 'react-icons/lu';
 
-const notSelected =
-  'flex items-center gap-2 px-5 py-3 text-sm font-medium border-b-2 transition-colors whitespace-nowrap border-transparent text-slate-500 hover:text-slate-300';
+const baseClassName =
+  'flex items-center gap-2 px-5 py-3 text-sm font-medium border-b-2 transition-colors whitespace-nowrap';
+
+const notSelectedClassName = `${baseClassName} border-transparent text-slate-500 hover:text-slate-300 cursor-pointer`;
+
+const selectedClassName = `${baseClassName} !border-red-500 !text-red-400 focus:outline-none`;
 
 export function TournamentTabs() {
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -19,27 +23,27 @@ export function TournamentTabs() {
     <Tabs
       selectedIndex={selectedIndex}
       onSelect={(index: number) => setSelectedIndex(index)}
-      selectedTabClassName="flex items-center gap-2 px-5 py-3 text-sm font-medium border-b-2 transition-colors whitespace-nowrap border-red-500 text-red-400"
+      selectedTabClassName={selectedClassName}
       defaultFocus={true}
     >
       <TabList className="flex gap-1 mb-6 border-b border-[#1e2733] overflow-x-auto ">
-        <Tab className={notSelected}>
+        <Tab className={notSelectedClassName}>
           <LuGitBranch className="w-4 h-4" />
           Brackets
         </Tab>
-        <Tab className={notSelected}>
+        <Tab className={notSelectedClassName}>
           <LuFileText className="w-4 h-4" />
           Rules
         </Tab>
-        <Tab className={notSelected}>
+        <Tab className={notSelectedClassName}>
           <LuUsers className="w-4 h-4" />
           Participants
         </Tab>
-        <Tab className={notSelected}>
+        <Tab className={notSelectedClassName}>
           <LuListOrdered className="w-4 h-4" />
           Leaders
         </Tab>
-        <Tab className={notSelected}>
+        <Tab className={notSelectedClassName}>
           <LuMessageSquare className="w-4 h-4" />
           Chat
         </Tab>
