@@ -86,7 +86,7 @@ export function TournamentPageUI({ tournamentId, locale }: TournamentPageUIProps
           </div>
         </div>
       </div>
-      <TournamentTabs />
+      <TournamentTabs tournament={tournament} />
     </div>
   );
 }

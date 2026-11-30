@@ -10,6 +10,7 @@ import { useRouter } from '@/i18n/navigation';
 import { useQueryClient } from '@tanstack/react-query';
 import Cookies from 'js-cookie';
 import { RankTypeEnum } from '@/modules/profile/types/UserTypes';
+import { UserMiniCard } from '@/modules/shared/ui/UserMiniCard/UserMiniCard';
 
 type SideBarPropsType = {
   isSidebarOpenedOnMobile: boolean;
@@ -18,14 +19,12 @@ type SideBarPropsType = {
 
 export function SideBar({ isSidebarOpenedOnMobile, user }: SideBarPropsType) {
   const t = useTranslations('sideBar');
-  const ranksTranslation = useTranslations('ranks');
   const authTranslator = useTranslations('Auth');
   const removeAuth = useAuthStore((state) => state.removeAuth);
   const isAuth = useAuthStore((state) => state.isAuth);
   const { push } = useRouter();
   const queryClient = useQueryClient();
   const displayName = user?.name ?? user?.email;
-  const initial = displayName?.[0]?.toUpperCase() || '';
 
   const removeAuthHandler = () => {
     if (isAuth) {
@@ -58,18 +57,8 @@ export function SideBar({ isSidebarOpenedOnMobile, user }: SideBarPropsType) {
       </Link>
       <NavBar />
       <div className="p-4 border-t border-[#1e2733]">
-        {isAuth && (
-          <div className="flex items-center gap-3 px-2 mb-3">
-            <div className="w-9 h-9 rounded-full bg-linear-to-br from-slate-600 to-slate-800 flex items-center justify-center text-sm font-bold">
-              {initial}
-            </div>
-            <div className="min-w-0">
-              <div className="text-sm font-medium truncate">{user?.name}</div>
-              <div className="text-[10px] text-slate-500">
-                {ranksTranslation(user?.rank || RankTypeEnum.PRIVATE)}
-              </div>
-            </div>
-          </div>
+        {isAuth && displayName && (
+          <UserMiniCard name={displayName} rank={user?.rank ?? RankTypeEnum.PRIVATE} />
         )}
         {isAuth ? (
           <button

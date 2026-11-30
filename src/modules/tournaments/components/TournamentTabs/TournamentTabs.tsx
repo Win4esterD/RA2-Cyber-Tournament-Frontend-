@@ -9,6 +9,7 @@ import {
   LuListOrdered,
   LuMessageSquare,
 } from 'react-icons/lu';
+import type { TournamentType } from '@/modules/tournaments/types/TournamentTypes';
 
 const baseClassName =
   'flex items-center gap-2 px-5 py-3 text-sm font-medium border-b-2 transition-colors whitespace-nowrap';
@@ -17,7 +18,11 @@ const notSelectedClassName = `${baseClassName} border-transparent text-slate-500
 
 const selectedClassName = `${baseClassName} !border-red-500 !text-red-400 focus:outline-none`;
 
-export function TournamentTabs() {
+type TournamentTabsPropsType = {
+  tournament?: TournamentType;
+};
+
+export function TournamentTabs({ tournament }: TournamentTabsPropsType) {
   const [selectedIndex, setSelectedIndex] = useState(0);
   return (
     <Tabs
@@ -50,10 +55,21 @@ export function TournamentTabs() {
       </TabList>
 
       <TabPanel>
-        <h2>Brackets content 1</h2>
+        {!tournament?.bracketsWereCreated && (
+          <div className="text-center py-20 text-slate-500">
+            <div>
+              <LuGitBranch className="w-12 h-12 mx-auto mb-4 opacity-30" />
+              <p>The bracket has not been generated yet.</p>
+            </div>
+          </div>
+        )}
       </TabPanel>
       <TabPanel>
-        <h2>Rules content 2</h2>
+        <div className="bg-[#0d1219] border border-[#1e2733] rounded-xl p-6 lg:p-8">
+          <p className="text-sm text-slate-400 whitespace-pre-wrap leading-relaxed max-w-3xl">
+            {tournament?.rules}
+          </p>
+        </div>
       </TabPanel>
       <TabPanel>
         <h2>Participants content 3</h2>
