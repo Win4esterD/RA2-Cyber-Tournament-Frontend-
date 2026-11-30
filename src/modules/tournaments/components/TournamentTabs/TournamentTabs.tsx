@@ -10,6 +10,7 @@ import {
   LuMessageSquare,
 } from 'react-icons/lu';
 import type { TournamentType } from '@/modules/tournaments/types/TournamentTypes';
+import { TournamentBracketsTab } from '@/modules/tournaments/components/TournamentBracketsTab/TournamentBracketsTab';
 
 const baseClassName =
   'flex items-center gap-2 px-5 py-3 text-sm font-medium border-b-2 transition-colors whitespace-nowrap';
@@ -55,14 +56,7 @@ export function TournamentTabs({ tournament }: TournamentTabsPropsType) {
       </TabList>
 
       <TabPanel>
-        {!tournament?.bracketsWereCreated && (
-          <div className="text-center py-20 text-slate-500">
-            <div>
-              <LuGitBranch className="w-12 h-12 mx-auto mb-4 opacity-30" />
-              <p>The bracket has not been generated yet.</p>
-            </div>
-          </div>
-        )}
+        <TournamentBracketsTab bracketsWereCreated={tournament?.bracketsWereCreated} />
       </TabPanel>
       <TabPanel>
         <div className="bg-[#0d1219] border border-[#1e2733] rounded-xl p-6 lg:p-8">

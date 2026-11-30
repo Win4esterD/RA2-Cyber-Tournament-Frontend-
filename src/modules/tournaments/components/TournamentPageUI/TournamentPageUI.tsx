@@ -1,9 +1,5 @@
 'use client';
 import { BackButton } from '@/modules/shared/ui/BackButton/BackButton';
-import { useQuery } from '@tanstack/react-query';
-import { tournamentService } from '@/modules/tournaments/services/tournamentsService';
-import type { ErrorResponseType } from '@/modules/shared/global_types/ErrorResponseType';
-import type { TournamentType } from '@/modules/tournaments/types/TournamentTypes';
 import {
   LuPencil,
   LuUserPlus,
@@ -14,6 +10,7 @@ import {
 } from 'react-icons/lu';
 import type { LocaleTypeEnum } from '@/i18n/types/LocaleTypeEnum';
 import { TournamentTabs } from '@/modules/tournaments/components/TournamentTabs/TournamentTabs';
+import { useTournamentQuery } from '@/modules/tournaments/hooks/useTournamentQuery';
 
 type TournamentPageUIPropsType = {
   tournamentId: number;
@@ -21,12 +18,7 @@ type TournamentPageUIPropsType = {
 };
 
 export function TournamentPageUI({ tournamentId, locale }: TournamentPageUIPropsType) {
-  const { data: tournament, error } = useQuery<TournamentType, ErrorResponseType>({
-    queryKey: ['tournament', tournamentId],
-    queryFn: () => tournamentService.getTournament(tournamentId),
-    staleTime: 0,
-    refetchOnMount: 'always',
-  });
+  const { data: tournament, error } = useTournamentQuery(tournamentId);
 
   if (error) {
     return <div>Tournament not exist</div>;
