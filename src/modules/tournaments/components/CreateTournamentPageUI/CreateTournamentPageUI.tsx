@@ -1,5 +1,5 @@
 'use client';
-import { CreateTournamentForm } from '@/modules/tournaments/CreateTournamentForm/CreateTournamentForm';
+import { CreateTournamentForm } from '@/modules/tournaments/components/CreateTournamentForm/CreateTournamentForm';
 import { BackButton } from '@/modules/shared/ui/BackButton/BackButton';
 import { IconBadge } from '@/modules/shared/ui/IconBadge/IconBadge';
 import { LuTrophy } from 'react-icons/lu';

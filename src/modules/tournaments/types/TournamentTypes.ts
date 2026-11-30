@@ -23,7 +23,7 @@ export type TournamentType = {
   id: number;
   title: string;
   description: string;
-  startDate: Date;
+  startDate: string;
   status: TournamentStatusTypeEnum;
   bracketsFormat: BracketTypeEnum;
   streamUrl: null | string;
@@ -32,4 +32,8 @@ export type TournamentType = {
   userId: number;
   bracketsWereCreated: boolean;
   rules: null | string;
+  creator: {
+    name: 'string';
+  };
+  numberOfParticipants: number;
 };

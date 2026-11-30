@@ -1,4 +1,4 @@
-import { CreateTournamentPageUI } from '@/modules/tournaments/CreateTournamentPageUI/CreateTournamentPageUI';
+import { CreateTournamentPageUI } from '@/modules/tournaments/components/CreateTournamentPageUI/CreateTournamentPageUI';
 
 export default function CreateTournamentPage() {
   return (

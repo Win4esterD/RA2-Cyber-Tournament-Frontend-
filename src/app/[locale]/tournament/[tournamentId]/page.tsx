@@ -1,4 +1,4 @@
-import { TournamentPageUI } from '@/modules/tournaments/TournamentPageUI/TournamentPageUI';
+import { TournamentPageUI } from '@/modules/tournaments/components/TournamentPageUI/TournamentPageUI';
 import type { LocaleTypeEnum } from '@/i18n/types/LocaleTypeEnum';
 import { tournamentService } from '@/modules/tournaments/services/tournamentsService';
 import { HydrationBoundary, dehydrate } from '@tanstack/react-query';
@@ -14,7 +14,7 @@ type TournamentPageProps = {
 };
 
 export default async function TournamentPage({ params }: TournamentPageProps) {
-  const { tournamentId } = await params;
+  const { tournamentId, locale } = await params;
   const tournamentIdNumber = parseInt(tournamentId);
 
   const queryClient = getQueryClient();
@@ -26,7 +26,7 @@ export default async function TournamentPage({ params }: TournamentPageProps) {
 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
-      <TournamentPageUI tournamentId={tournamentIdNumber} />
+      <TournamentPageUI tournamentId={tournamentIdNumber} locale={locale} />
     </HydrationBoundary>
   );
 }

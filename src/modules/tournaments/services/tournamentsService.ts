@@ -1,9 +1,9 @@
-import { apiClient } from '@/global variables/apiClient';
+import { environmentManager } from '@tanstack/react-query';
+import { apiClient, BASE_URL } from '@/global variables/apiClient';
 import type {
   CreateTournamentParamsType,
   TournamentType,
 } from '@/modules/tournaments/types/TournamentTypes';
-import { BASE_URL } from '@/global variables/apiClient';
 import type { ErrorResponseType } from '@/modules/shared/global_types/ErrorResponseType';
 
 export const tournamentService = {
@@ -16,12 +16,11 @@ export const tournamentService = {
   },
 
   async getTournament(tournamentId: number): Promise<TournamentType> {
-    const response = await fetch(`${BASE_URL}/tournaments/${tournamentId}`, {
-      cache: 'force-cache',
-      next: {
-        revalidate: 3600,
-      },
-    });
+    const fetchOptions: RequestInit = environmentManager.isServer()
+      ? { next: { revalidate: 3600 } }
+      : { cache: 'no-store' };
+
+    const response = await fetch(`${BASE_URL}/tournaments/${tournamentId}`, fetchOptions);
 
     if (!response.ok) {
       const errorJson: ErrorResponseType = await response.json();
