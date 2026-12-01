@@ -4,7 +4,7 @@ type TournamentBracketsTabPropsType = {
   bracketsWereCreated?: boolean;
 };
 
-export function TournamentBracketsTab({
+export function TournamentBracketsTabPanel({
   bracketsWereCreated,
 }: TournamentBracketsTabPropsType) {
   return !bracketsWereCreated ? (

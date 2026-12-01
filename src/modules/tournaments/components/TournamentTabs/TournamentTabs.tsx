@@ -1,4 +1,3 @@
-'use client';
 import { Tab, Tabs, TabList, TabPanel } from 'react-tabs';
 import 'react-tabs/style/react-tabs.css';
 import { useState } from 'react';
@@ -10,7 +9,8 @@ import {
   LuMessageSquare,
 } from 'react-icons/lu';
 import type { TournamentType } from '@/modules/tournaments/types/TournamentTypes';
-import { TournamentBracketsTab } from '@/modules/tournaments/components/TournamentBracketsTab/TournamentBracketsTab';
+import { TournamentBracketsTabPanel } from '@/modules/tournaments/components/TournamentBracketsTabPanel/TournamentBracketsTabPanel';
+import { TournamentParticipantsTabPanel } from '@/modules/tournaments/components/TournamentParticipantsTabPanel/TournamentParticipantsTabPanel';
 
 const baseClassName =
   'flex items-center gap-2 px-5 py-3 text-sm font-medium border-b-2 transition-colors whitespace-nowrap';
@@ -25,6 +25,7 @@ type TournamentTabsPropsType = {
 
 export function TournamentTabs({ tournament }: TournamentTabsPropsType) {
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const tournamentId = tournament?.id;
   return (
     <Tabs
       selectedIndex={selectedIndex}
@@ -56,7 +57,9 @@ export function TournamentTabs({ tournament }: TournamentTabsPropsType) {
       </TabList>
 
       <TabPanel>
-        <TournamentBracketsTab bracketsWereCreated={tournament?.bracketsWereCreated} />
+        <TournamentBracketsTabPanel
+          bracketsWereCreated={tournament?.bracketsWereCreated}
+        />
       </TabPanel>
       <TabPanel>
         <div className="bg-[#0d1219] border border-[#1e2733] rounded-xl p-6 lg:p-8">
@@ -66,7 +69,7 @@ export function TournamentTabs({ tournament }: TournamentTabsPropsType) {
         </div>
       </TabPanel>
       <TabPanel>
-        <h2>Participants content 3</h2>
+        {tournamentId && <TournamentParticipantsTabPanel tournamentId={tournamentId} />}
       </TabPanel>
       <TabPanel>
         <h2>Leaders content 3</h2>

@@ -5,6 +5,7 @@ import type {
   TournamentType,
 } from '@/modules/tournaments/types/TournamentTypes';
 import type { ErrorResponseType } from '@/modules/shared/global_types/ErrorResponseType';
+import type { UserParticipantType } from '@/modules/tournaments/types/TournamentTypes';
 
 export const tournamentService = {
   async createTournament(tournamentData: CreateTournamentParamsType) {
@@ -28,5 +29,12 @@ export const tournamentService = {
     }
 
     return (await response.json()) as TournamentType;
+  },
+
+  async getTournamentParticipantsUsernames(tournamentId: number) {
+    const response = await apiClient.get<UserParticipantType[]>(
+      `/tournaments/${tournamentId}/participants/users`,
+    );
+    return response.data;
   },
 };
