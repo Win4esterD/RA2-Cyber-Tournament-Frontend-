@@ -149,6 +149,28 @@
       "startDatePlaceholder": "Дата начала",
       "streamUrlLabel": "Ссылка на трансляцию",
       "submit": "Создать турнир"
+    },
+    "page": {
+      "allTournaments": "Все турниры",
+      "registration": "Регистрация",
+      "edit": "Редактировать",
+      "join": "Участвовать",
+      "generateBrackets": "Сгенерировать сетку",
+      "notFound": "Турнир не существует"
+    },
+    "tabs": {
+      "brackets": "Сетка",
+      "rules": "Правила",
+      "participants": "Участники",
+      "leaders": "Лидеры",
+      "chat": "Чат"
+    },
+    "bracketsTab": {
+      "notGenerated": "Сетка ещё не сгенерирована.",
+      "placeholder": "Здесь будет турнирная сетка"
+    },
+    "participantsTab": {
+      "fetchError": "Не удалось загрузить список участников"
     }
   }
 }

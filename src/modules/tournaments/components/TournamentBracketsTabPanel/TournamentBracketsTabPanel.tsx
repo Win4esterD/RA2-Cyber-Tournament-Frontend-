@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl';
 import { LuGitBranch } from 'react-icons/lu';
 
 type TournamentBracketsTabPropsType = {
@@ -7,14 +8,16 @@ type TournamentBracketsTabPropsType = {
 export function TournamentBracketsTabPanel({
   bracketsWereCreated,
 }: TournamentBracketsTabPropsType) {
+  const t = useTranslations('tournaments.bracketsTab');
+
   return !bracketsWereCreated ? (
     <div className="text-center py-20 text-slate-500">
       <div>
         <LuGitBranch className="w-12 h-12 mx-auto mb-4 opacity-30" />
-        <p>The bracket has not been generated yet.</p>
+        <p>{t('notGenerated')}</p>
       </div>
     </div>
   ) : (
-    <div>Here will be brackets</div>
+    <div>{t('placeholder')}</div>
   );
 }

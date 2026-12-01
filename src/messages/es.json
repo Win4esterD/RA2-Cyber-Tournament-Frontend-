@@ -149,6 +149,28 @@
       "startDatePlaceholder": "Fecha de inicio",
       "streamUrlLabel": "URL de transmisión",
       "submit": "Crear torneo"
+    },
+    "page": {
+      "allTournaments": "Todos los torneos",
+      "registration": "Registro",
+      "edit": "Editar",
+      "join": "Unirse",
+      "generateBrackets": "Generar cuadro",
+      "notFound": "El torneo no existe"
+    },
+    "tabs": {
+      "brackets": "Cuadro",
+      "rules": "Reglas",
+      "participants": "Participantes",
+      "leaders": "Líderes",
+      "chat": "Chat"
+    },
+    "bracketsTab": {
+      "notGenerated": "El cuadro aún no se ha generado.",
+      "placeholder": "Aquí irá el cuadro"
+    },
+    "participantsTab": {
+      "fetchError": "No se pudieron cargar los participantes del torneo"
     }
   }
 }

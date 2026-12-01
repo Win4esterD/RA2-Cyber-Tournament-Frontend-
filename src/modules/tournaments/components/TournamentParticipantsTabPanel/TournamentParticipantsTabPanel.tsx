@@ -2,6 +2,7 @@ import { useTournamentParticipantsQuery } from '@/modules/tournaments/hooks/useT
 import { UserMiniCard } from '@/modules/shared/ui/UserMiniCard/UserMiniCard';
 import { useErrorStore } from '@/modules/shared/stores/ErrorStore';
 import { useEffect } from 'react';
+import { useTranslations } from 'next-intl';
 import { Loader } from '@/modules/shared/ui/Loader/Loader';
 
 type TournamentParticipantsTabPanel = {
@@ -11,6 +12,7 @@ type TournamentParticipantsTabPanel = {
 export function TournamentParticipantsTabPanel({
   tournamentId,
 }: TournamentParticipantsTabPanel) {
+  const t = useTranslations('tournaments.participantsTab');
   const {
     data: participants,
     error,
@@ -33,7 +35,7 @@ export function TournamentParticipantsTabPanel({
   }
 
   if (error) {
-    <div>Failed to fetch tournament participants</div>;
+    return <div>{t('fetchError')}</div>;
   }
 
   return (

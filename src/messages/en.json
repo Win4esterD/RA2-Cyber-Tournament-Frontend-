@@ -149,6 +149,28 @@
       "startDatePlaceholder": "Start date",
       "streamUrlLabel": "Stream URL",
       "submit": "Create Tournament"
+    },
+    "page": {
+      "allTournaments": "All tournaments",
+      "registration": "Registration",
+      "edit": "Edit",
+      "join": "Join",
+      "generateBrackets": "Generate brackets",
+      "notFound": "Tournament does not exist"
+    },
+    "tabs": {
+      "brackets": "Brackets",
+      "rules": "Rules",
+      "participants": "Participants",
+      "leaders": "Leaders",
+      "chat": "Chat"
+    },
+    "bracketsTab": {
+      "notGenerated": "The bracket has not been generated yet.",
+      "placeholder": "Here will be brackets"
+    },
+    "participantsTab": {
+      "fetchError": "Failed to fetch tournament participants"
     }
   }
 }

@@ -1,6 +1,7 @@
 import { Tab, Tabs, TabList, TabPanel } from 'react-tabs';
 import 'react-tabs/style/react-tabs.css';
 import { useState } from 'react';
+import { useTranslations } from 'next-intl';
 import {
   LuGitBranch,
   LuFileText,
@@ -24,6 +25,7 @@ type TournamentTabsPropsType = {
 };
 
 export function TournamentTabs({ tournament }: TournamentTabsPropsType) {
+  const t = useTranslations('tournaments.tabs');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const tournamentId = tournament?.id;
   return (
@@ -36,23 +38,23 @@ export function TournamentTabs({ tournament }: TournamentTabsPropsType) {
       <TabList className="flex gap-1 mb-6 border-b border-[#1e2733] overflow-x-auto ">
         <Tab className={notSelectedClassName}>
           <LuGitBranch className="w-4 h-4" />
-          Brackets
+          {t('brackets')}
         </Tab>
         <Tab className={notSelectedClassName}>
           <LuFileText className="w-4 h-4" />
-          Rules
+          {t('rules')}
         </Tab>
         <Tab className={notSelectedClassName}>
           <LuUsers className="w-4 h-4" />
-          Participants
+          {t('participants')}
         </Tab>
         <Tab className={notSelectedClassName}>
           <LuListOrdered className="w-4 h-4" />
-          Leaders
+          {t('leaders')}
         </Tab>
         <Tab className={notSelectedClassName}>
           <LuMessageSquare className="w-4 h-4" />
-          Chat
+          {t('chat')}
         </Tab>
       </TabList>
 
