@@ -11,6 +11,7 @@ import {
 import type { LocaleTypeEnum } from '@/i18n/types/LocaleTypeEnum';
 import { TournamentTabs } from '@/modules/tournaments/components/TournamentTabs/TournamentTabs';
 import { useTournamentQuery } from '@/modules/tournaments/hooks/useTournamentQuery';
+import { useAuthQuery } from '@/modules/auth';
 
 type TournamentPageUIPropsType = {
   tournamentId: number;
@@ -19,6 +20,12 @@ type TournamentPageUIPropsType = {
 
 export function TournamentPageUI({ tournamentId, locale }: TournamentPageUIPropsType) {
   const { data: tournament, error } = useTournamentQuery(tournamentId);
+
+  // Check if user is host, to be able to edit tournament
+  const { data: userData } = useAuthQuery();
+  const userId = userData?.user.id;
+  const hostId = tournament?.userId;
+  const isHost = userId === hostId;
 
   if (error) {
     return <div>Tournament not exist</div>;
@@ -63,10 +70,12 @@ export function TournamentPageUI({ tournamentId, locale }: TournamentPageUIProps
             </div>
           </div>
           <div className="flex gap-2 shrink-0">
-            <button className="border border-[#1e2733] hover:border-red-600/40 hover:cursor-pointer  text-slate-300 hover:text-red-400 px-5 py-2.5 rounded-lg text-sm font-medium flex items-center gap-2 transition-colors disabled:cursor-not-allowed">
-              <LuPencil className="w-4 h-4" />
-              Edit
-            </button>
+            {isHost && (
+              <button className="border border-[#1e2733] hover:border-red-600/40 hover:cursor-pointer  text-slate-300 hover:text-red-400 px-5 py-2.5 rounded-lg text-sm font-medium flex items-center gap-2 transition-colors disabled:cursor-not-allowed">
+                <LuPencil className="w-4 h-4" />
+                Edit
+              </button>
+            )}
             <button className="bg-green-600 hover:bg-green-500 hover:cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed text-white px-5 py-2.5 rounded-lg text-sm font-medium flex items-center gap-2">
               <LuUserPlus className="w-4 h-4" />
               Join
