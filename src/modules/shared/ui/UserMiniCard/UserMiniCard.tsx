@@ -1,12 +1,14 @@
 import { useTranslations } from 'next-intl';
 import type { RankTypeEnum } from '@/modules/profile';
+import { Link } from '@/i18n/navigation';
 
 type UserMiniCardPropsType = {
   name: string;
   rank: RankTypeEnum;
+  link: string;
 };
 
-export function UserMiniCard({ name, rank }: UserMiniCardPropsType) {
+export function UserMiniCard({ name, rank, link }: UserMiniCardPropsType) {
   const initial = name[0].toUpperCase() || '';
   const ranksTranslation = useTranslations('ranks');
   return (
@@ -15,7 +17,9 @@ export function UserMiniCard({ name, rank }: UserMiniCardPropsType) {
         {initial}
       </div>
       <div className="min-w-0">
-        <div className="text-sm font-medium truncate">{name}</div>
+        <Link href={link} className="text-sm font-medium truncate">
+          {name}
+        </Link>
         <div className="text-[10px] text-slate-500">{ranksTranslation(rank)}</div>
       </div>
     </div>

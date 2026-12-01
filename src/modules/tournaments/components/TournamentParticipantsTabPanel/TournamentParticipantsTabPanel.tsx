@@ -43,7 +43,11 @@ export function TournamentParticipantsTabPanel({
           key={participant.id}
           className="bg-[#0d1219] border border-[#1e2733] rounded-lg p-4 flex items-center gap-3"
         >
-          <UserMiniCard name={participant.name} rank={participant.rank} />
+          <UserMiniCard
+            link={`/users/${participant.id}`}
+            name={participant.name}
+            rank={participant.rank}
+          />
         </div>
       ))}
     </div>

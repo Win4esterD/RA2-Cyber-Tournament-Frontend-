@@ -58,7 +58,11 @@ export function SideBar({ isSidebarOpenedOnMobile, user }: SideBarPropsType) {
       <NavBar />
       <div className="p-4 border-t border-[#1e2733]">
         {isAuth && displayName && (
-          <UserMiniCard name={displayName} rank={user?.rank ?? RankTypeEnum.PRIVATE} />
+          <UserMiniCard
+            link={`/profile/`}
+            name={displayName}
+            rank={user?.rank ?? RankTypeEnum.PRIVATE}
+          />
         )}
         {isAuth ? (
           <button
