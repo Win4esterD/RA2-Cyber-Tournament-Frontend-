@@ -150,6 +150,19 @@
       "streamUrlLabel": "Ссылка на трансляцию",
       "submit": "Создать турнир"
     },
+    "editForm": {
+      "titleLabel": "Название турнира",
+      "titlePlaceholder": "Турнир по Red Alert 2",
+      "descriptionLabel": "Описание",
+      "descriptionPlaceholder": "Описание турнира",
+      "rulesLabel": "Правила",
+      "rulesPlaceholder": "Правила турнира, карты, формат матчей...",
+      "bracketsFormatLabel": "Формат сетки",
+      "startDateLabel": "Дата начала",
+      "startDatePlaceholder": "Дата начала",
+      "streamUrlLabel": "Ссылка на трансляцию",
+      "submit": "Создать турнир"
+    },
     "page": {
       "allTournaments": "Все турниры",
       "registration": "Регистрация",

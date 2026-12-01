@@ -150,6 +150,19 @@
       "streamUrlLabel": "URL de transmisión",
       "submit": "Crear torneo"
     },
+    "editForm": {
+      "titleLabel": "Nombre del torneo",
+      "titlePlaceholder": "Torneo de Red Alert 2",
+      "descriptionLabel": "Descripción",
+      "descriptionPlaceholder": "Descripción del torneo",
+      "rulesLabel": "Reglas",
+      "rulesPlaceholder": "Reglas del torneo, mapas, formato de partidas...",
+      "bracketsFormatLabel": "Formato del cuadro",
+      "startDateLabel": "Fecha de inicio",
+      "startDatePlaceholder": "Fecha de inicio",
+      "streamUrlLabel": "URL de transmisión",
+      "submit": "Crear torneo"
+    },
     "page": {
       "allTournaments": "Todos los torneos",
       "registration": "Registro",

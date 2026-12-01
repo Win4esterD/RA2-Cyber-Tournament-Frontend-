@@ -1,8 +1,7 @@
 import * as z from 'zod';
 import { useTranslations } from 'next-intl';
 import { BracketTypeEnum } from '@/modules/tournaments/types/TournamentTypes';
-
-const isFutureDate = (val: string) => Date.parse(val) > Date.now();
+import { isFutureDate } from '@/modules/tournaments/schemas/isFutureDate';
 
 export function useCreateTournamentSchema() {
   const t = useTranslations('errors');
