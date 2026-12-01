@@ -11,11 +11,13 @@ type Story = StoryObj<typeof meta>;
 
 export const Primary = {
   args: {
-    title: 'Red Alert 2',
-    description: "Win4ester's tournament",
-    rules: 'Best rules ever',
-    startDate: new Date().toLocaleDateString(),
-    streamUrl: 'https://twitch.tv',
+    defaultValues: {
+      title: 'Red Alert 2',
+      description: "Win4ester's tournament",
+      rules: 'Best rules ever',
+      startDate: new Date().toLocaleDateString(),
+      streamUrl: 'https://twitch.tv',
+    },
     submitHandler: (values) => console.log(values),
   },
 } satisfies Story;

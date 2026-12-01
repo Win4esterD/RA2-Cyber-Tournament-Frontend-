@@ -7,24 +7,23 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import type { EditTournamentSchemaType } from '@/modules/tournaments/schemas/useEditTournamentSchema';
 
 type EditTournamentFormProps = {
-  title: string;
-  description: string;
-  rules: string;
-  startDate: string;
-  streamUrl: string;
+  defaultValues: {
+    title: string;
+    description: string;
+    rules: string;
+    startDate: string;
+    streamUrl: string;
+  };
   submitHandler: (values: EditTournamentSchemaType) => void;
 };
 
 export function EditTournamentForm({
-  title,
-  description,
-  rules,
-  startDate,
-  streamUrl,
+  defaultValues,
   submitHandler,
 }: EditTournamentFormProps) {
   const t = useTranslations('tournaments.editForm');
   const editTournamentSchema = useEditTournamentSchema();
+  const { title, description, rules, startDate, streamUrl } = defaultValues;
 
   const { control, handleSubmit } = useForm({
     defaultValues: {

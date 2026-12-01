@@ -7,12 +7,16 @@ import {
   LuUser,
   LuUsers,
   LuCalendar,
+  LuX,
 } from 'react-icons/lu';
 import { useTranslations } from 'next-intl';
 import type { LocaleTypeEnum } from '@/i18n/types/LocaleTypeEnum';
 import { TournamentTabs } from '@/modules/tournaments/components/TournamentTabs/TournamentTabs';
 import { useTournamentQuery } from '@/modules/tournaments/hooks/useTournamentQuery';
 import { useAuthQuery } from '@/modules/auth';
+import ReactModal from 'react-modal';
+import { EditTournamentForm } from '@/modules/tournaments/components/EditTournamentForm/EditTournamentForm';
+import { useState } from 'react';
 
 type TournamentPageUIPropsType = {
   tournamentId: number;
@@ -22,6 +26,15 @@ type TournamentPageUIPropsType = {
 export function TournamentPageUI({ tournamentId, locale }: TournamentPageUIPropsType) {
   const t = useTranslations('tournaments.page');
   const { data: tournament, error } = useTournamentQuery(tournamentId);
+  const [isOpened, setIsOpened] = useState(false);
+
+  const openEditTournamentModal = () => {
+    setIsOpened(true);
+  };
+
+  const closeEditTournamentModal = () => {
+    setIsOpened(false);
+  };
 
   // Check if user is host, to be able to edit tournament
   const { data: userData } = useAuthQuery();
@@ -36,6 +49,37 @@ export function TournamentPageUI({ tournamentId, locale }: TournamentPageUIProps
   return (
     <div>
       <BackButton text={t('allTournaments')} link="/" />
+      <ReactModal
+        isOpen={isOpened}
+        ariaHideApp={false}
+        overlayClassName="fixed inset-0 z-50 bg-black/80 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0"
+        className="fixed left-[50%] top-[50%] z-50 grid w-full translate-x-[-50%] translate-y-[-50%] gap-4 border p-6 shadow-lg duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%] sm:rounded-lg bg-[#0d1219] border-[#1e2733] text-slate-100 max-w-lg max-h-[90vh] overflow-y-auto"
+        shouldtCloseOnOberlayClick
+        shouldCloseOnEsc
+        bodyOpenClassName={null}
+        onRequestClose={closeEditTournamentModal}
+      >
+        <div>
+          <div className="flex justify-end">
+            <LuX
+              className="w-5 h-5 hover:cursor-pointer"
+              onClick={closeEditTournamentModal}
+            />
+          </div>
+          {tournament && (
+            <EditTournamentForm
+              defaultValues={{
+                description: tournament.description,
+                rules: tournament.rules || '',
+                startDate: tournament.startDate,
+                streamUrl: tournament.streamUrl || '',
+                title: tournament.title,
+              }}
+              submitHandler={(values) => console.log(values)}
+            />
+          )}
+        </div>
+      </ReactModal>
       <div className="bg-[#0d1219] border border-[#1e2733] rounded-xl p-6 mb-6">
         <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
           <div className="flex-1">
@@ -73,7 +117,10 @@ export function TournamentPageUI({ tournamentId, locale }: TournamentPageUIProps
           </div>
           <div className="flex gap-2 shrink-0">
             {isHost && (
-              <button className="border border-[#1e2733] hover:border-red-600/40 hover:cursor-pointer  text-slate-300 hover:text-red-400 px-5 py-2.5 rounded-lg text-sm font-medium flex items-center gap-2 transition-colors disabled:cursor-not-allowed">
+              <button
+                onClick={openEditTournamentModal}
+                className="border border-[#1e2733] hover:border-red-600/40 hover:cursor-pointer  text-slate-300 hover:text-red-400 px-5 py-2.5 rounded-lg text-sm font-medium flex items-center gap-2 transition-colors disabled:cursor-not-allowed"
+              >
                 <LuPencil className="w-4 h-4" />
                 {t('edit')}
               </button>
