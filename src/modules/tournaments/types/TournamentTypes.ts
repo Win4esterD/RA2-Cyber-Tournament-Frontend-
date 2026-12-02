@@ -41,3 +41,8 @@ export type TournamentType = {
 };
 
 export type UserParticipantType = { id: number; name: string; rank: RankTypeEnum };
+
+export type UpdateTournamentType = Pick<
+  TournamentType,
+  'title' | 'description' | 'startDate' | 'rules' | 'streamUrl'
+>;

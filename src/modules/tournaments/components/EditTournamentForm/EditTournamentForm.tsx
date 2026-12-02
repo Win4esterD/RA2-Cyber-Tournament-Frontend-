@@ -5,6 +5,7 @@ import { TextArea } from '@/modules/shared/ui/TextArea/TextArea';
 import { useEditTournamentSchema } from '@/modules/tournaments/schemas/useEditTournamentSchema';
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { EditTournamentSchemaType } from '@/modules/tournaments/schemas/useEditTournamentSchema';
+import { useMutateTournamentMutation } from '@/modules/tournaments/hooks/useEditTournamentMutation';
 
 type EditTournamentFormProps = {
   defaultValues: {
@@ -14,16 +15,18 @@ type EditTournamentFormProps = {
     startDate: string;
     streamUrl: string;
   };
-  submitHandler: (values: EditTournamentSchemaType) => void;
+  tournamentId: number;
 };
 
 export function EditTournamentForm({
   defaultValues,
-  submitHandler,
+  tournamentId,
 }: EditTournamentFormProps) {
   const t = useTranslations('tournaments.editForm');
   const editTournamentSchema = useEditTournamentSchema();
   const { title, description, rules, startDate, streamUrl } = defaultValues;
+
+  const { mutate } = useMutateTournamentMutation();
 
   const { control, handleSubmit } = useForm({
     defaultValues: {
@@ -36,9 +39,16 @@ export function EditTournamentForm({
     resolver: zodResolver(editTournamentSchema),
   });
 
+  const onSubmit = (tournamentId: number, values: EditTournamentSchemaType) => {
+    mutate({ tournamentId, values });
+  };
+
   return (
     <div className="space-y-4 py-2">
-      <form className="flex flex-col gap-3" onSubmit={handleSubmit(submitHandler)}>
+      <form
+        className="flex flex-col gap-3"
+        onSubmit={handleSubmit((values) => onSubmit(tournamentId, values))}
+      >
         <Input
           label={t('titleLabel')}
           controllerProps={{ name: 'title', control }}

@@ -3,6 +3,7 @@ import { apiClient, BASE_URL } from '@/global variables/apiClient';
 import type {
   CreateTournamentParamsType,
   TournamentType,
+  UpdateTournamentType,
 } from '@/modules/tournaments/types/TournamentTypes';
 import type { ErrorResponseType } from '@/modules/shared/global_types/ErrorResponseType';
 import type { UserParticipantType } from '@/modules/tournaments/types/TournamentTypes';
@@ -34,6 +35,14 @@ export const tournamentService = {
   async getTournamentParticipantsUsernames(tournamentId: number) {
     const response = await apiClient.get<UserParticipantType[]>(
       `/tournaments/${tournamentId}/participants/users`,
+    );
+    return response.data;
+  },
+
+  async updateTournament(tournamentId: number, data: UpdateTournamentType) {
+    const response = await apiClient.patch<TournamentType>(
+      `/tournaments/${tournamentId}`,
+      data,
     );
     return response.data;
   },
