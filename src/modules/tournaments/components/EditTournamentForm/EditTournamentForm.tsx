@@ -5,7 +5,7 @@ import { TextArea } from '@/modules/shared/ui/TextArea/TextArea';
 import { useEditTournamentSchema } from '@/modules/tournaments/schemas/useEditTournamentSchema';
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { EditTournamentSchemaType } from '@/modules/tournaments/schemas/useEditTournamentSchema';
-import { useMutateTournamentMutation } from '@/modules/tournaments/hooks/useEditTournamentMutation';
+import { useEditTournamentMutation } from '@/modules/tournaments/hooks/useEditTournamentMutation';
 
 type EditTournamentFormProps = {
   defaultValues: {
@@ -28,18 +28,23 @@ export function EditTournamentForm({
   const editTournamentSchema = useEditTournamentSchema();
   const { title, description, rules, startDate, streamUrl } = defaultValues;
 
-  const { mutate } = useMutateTournamentMutation();
+  const { mutate } = useEditTournamentMutation();
 
-  const { control, handleSubmit } = useForm({
+  const { control, handleSubmit, getValues } = useForm({
     defaultValues: {
       title,
       description,
       rules,
-      startDate,
+      startDate: new Date(startDate).toLocaleDateString('en', {
+        // dateStyle: 'short',
+        formatMatcher: 'basic',
+      }),
       streamUrl,
     },
     resolver: zodResolver(editTournamentSchema),
   });
+
+  console.log(getValues());
 
   const modalCloser = () => {
     if (modalCloseHandler) {

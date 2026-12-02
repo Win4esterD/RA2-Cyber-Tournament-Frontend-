@@ -35,7 +35,7 @@ export type TournamentType = {
   bracketsWereCreated: boolean;
   rules: null | string;
   creator: {
-    name: 'string';
+    name: string;
   };
   numberOfParticipants: number;
 };

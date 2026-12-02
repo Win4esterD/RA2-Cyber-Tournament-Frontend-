@@ -18,6 +18,6 @@ export const Primary = {
       startDate: new Date().toLocaleDateString(),
       streamUrl: 'https://twitch.tv',
     },
-    submitHandler: (values) => console.log(values),
+    tournamentId: 1,
   },
 } satisfies Story;

@@ -88,7 +88,7 @@ export function TournamentPageUI({ tournamentId, locale }: TournamentPageUIProps
           <div className="flex-1">
             <div className="flex items-center gap-3 mb-3">
               <span className="text-[10px] px-2.5 py-1 rounded-full border font-semibold uppercase tracking-wide text-green-400 bg-green-600/15 border-green-600/30">
-                {t('registration')}
+                {tournament?.status}
               </span>
               <span className="text-[10px] px-2 py-1 rounded bg-[#161d28] text-slate-400 font-medium uppercase">
                 {tournament?.bracketsFormat}
