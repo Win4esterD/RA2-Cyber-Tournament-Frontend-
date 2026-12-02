@@ -149,6 +149,41 @@
       "startDatePlaceholder": "Дата начала",
       "streamUrlLabel": "Ссылка на трансляцию",
       "submit": "Создать турнир"
+    },
+    "editForm": {
+      "titleLabel": "Название турнира",
+      "titlePlaceholder": "Турнир по Red Alert 2",
+      "descriptionLabel": "Описание",
+      "descriptionPlaceholder": "Описание турнира",
+      "rulesLabel": "Правила",
+      "rulesPlaceholder": "Правила турнира, карты, формат матчей...",
+      "startDateLabel": "Дата начала",
+      "startDatePlaceholder": "Дата начала",
+      "streamUrlLabel": "Ссылка на трансляцию",
+      "cancel": "Отмена",
+      "save": "Сохранить"
+    },
+    "page": {
+      "allTournaments": "Все турниры",
+      "registration": "Регистрация",
+      "edit": "Редактировать",
+      "join": "Участвовать",
+      "generateBrackets": "Сгенерировать сетку",
+      "notFound": "Турнир не существует"
+    },
+    "tabs": {
+      "brackets": "Сетка",
+      "rules": "Правила",
+      "participants": "Участники",
+      "leaders": "Лидеры",
+      "chat": "Чат"
+    },
+    "bracketsTab": {
+      "notGenerated": "Сетка ещё не сгенерирована.",
+      "placeholder": "Здесь будет турнирная сетка"
+    },
+    "participantsTab": {
+      "fetchError": "Не удалось загрузить список участников"
     }
   }
 }

@@ -1,3 +1,5 @@
+import type { RankTypeEnum } from '@/modules/profile';
+
 export enum BracketTypeEnum {
   SINGLE_ELIMINATION = 'SINGLE_ELIMINATION',
   DOUBLE_ELIMINATION = 'DOUBLE_ELIMINATION',
@@ -23,7 +25,7 @@ export type TournamentType = {
   id: number;
   title: string;
   description: string;
-  startDate: Date;
+  startDate: string;
   status: TournamentStatusTypeEnum;
   bracketsFormat: BracketTypeEnum;
   streamUrl: null | string;
@@ -32,4 +34,15 @@ export type TournamentType = {
   userId: number;
   bracketsWereCreated: boolean;
   rules: null | string;
+  creator: {
+    name: string;
+  };
+  numberOfParticipants: number;
 };
+
+export type UserParticipantType = { id: number; name: string; rank: RankTypeEnum };
+
+export type UpdateTournamentType = Pick<
+  TournamentType,
+  'title' | 'description' | 'startDate' | 'rules' | 'streamUrl'
+>;

@@ -1,5 +1,5 @@
 import type { StoryObj, Meta } from '@storybook/nextjs-vite';
-import { CreateTournamentForm } from '@/modules/tournaments/CreateTournamentForm/CreateTournamentForm';
+import { CreateTournamentForm } from '@/modules/tournaments/components/CreateTournamentForm/CreateTournamentForm';
 
 const meta = {
   component: CreateTournamentForm,
