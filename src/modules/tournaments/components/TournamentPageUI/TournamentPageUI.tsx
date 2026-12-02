@@ -42,8 +42,6 @@ export function TournamentPageUI({ tournamentId, locale }: TournamentPageUIProps
   const hostId = tournament?.userId;
   const isHost = userId === hostId;
 
-  // const submitHandler
-
   if (error) {
     return <div>{t('notFound')}</div>;
   }
