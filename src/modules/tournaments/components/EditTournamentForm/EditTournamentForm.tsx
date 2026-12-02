@@ -28,33 +28,27 @@ export function EditTournamentForm({
   const editTournamentSchema = useEditTournamentSchema();
   const { title, description, rules, startDate, streamUrl } = defaultValues;
 
-  const { mutate } = useEditTournamentMutation();
-
-  const { control, handleSubmit, getValues } = useForm({
-    defaultValues: {
-      title,
-      description,
-      rules,
-      startDate: new Date(startDate).toLocaleDateString('en', {
-        // dateStyle: 'short',
-        formatMatcher: 'basic',
-      }),
-      streamUrl,
-    },
-    resolver: zodResolver(editTournamentSchema),
-  });
-
-  console.log(getValues());
-
   const modalCloser = () => {
     if (modalCloseHandler) {
       modalCloseHandler();
     }
   };
 
+  const { mutate } = useEditTournamentMutation(modalCloser);
+
+  const { control, handleSubmit } = useForm({
+    defaultValues: {
+      title,
+      description,
+      rules,
+      startDate: new Date(startDate).toISOString().slice(0, 10) || '',
+      streamUrl,
+    },
+    resolver: zodResolver(editTournamentSchema),
+  });
+
   const onSubmit = (tournamentId: number, values: EditTournamentSchemaType) => {
     mutate({ tournamentId, values });
-    modalCloser();
   };
 
   return (
@@ -101,10 +95,10 @@ export function EditTournamentForm({
             className="px-5 py-2.5 rounded-lg text-sm border border-[#1e2733] text-slate-400 hover:text-slate-200 hover:cursor-pointer transition-colors"
             onClick={modalCloser}
           >
-            Cancel
+            {t('cancel')}
           </button>
           <button className="bg-red-600 hover:bg-red-500 hover:cursor-pointer disabled:opacity-50 text-white px-5 py-2.5 rounded-lg text-sm font-medium flex items-center gap-2">
-            Save
+            {t('save')}
           </button>
         </div>
       </form>

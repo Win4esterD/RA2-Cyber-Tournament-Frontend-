@@ -157,11 +157,11 @@
       "descriptionPlaceholder": "Tournament description",
       "rulesLabel": "Rules",
       "rulesPlaceholder": "Tournament rules, maps, match format...",
-      "bracketsFormatLabel": "Brackets format",
       "startDateLabel": "Start date",
       "startDatePlaceholder": "Start date",
       "streamUrlLabel": "Stream URL",
-      "submit": "Create Tournament"
+      "cancel": "Cancel",
+      "save": "Save"
     },
     "page": {
       "allTournaments": "All tournaments",

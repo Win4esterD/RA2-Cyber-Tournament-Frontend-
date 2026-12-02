@@ -157,11 +157,11 @@
       "descriptionPlaceholder": "Описание турнира",
       "rulesLabel": "Правила",
       "rulesPlaceholder": "Правила турнира, карты, формат матчей...",
-      "bracketsFormatLabel": "Формат сетки",
       "startDateLabel": "Дата начала",
       "startDatePlaceholder": "Дата начала",
       "streamUrlLabel": "Ссылка на трансляцию",
-      "submit": "Создать турнир"
+      "cancel": "Отмена",
+      "save": "Сохранить"
     },
     "page": {
       "allTournaments": "Все турниры",

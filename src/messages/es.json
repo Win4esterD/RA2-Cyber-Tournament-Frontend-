@@ -157,11 +157,11 @@
       "descriptionPlaceholder": "Descripción del torneo",
       "rulesLabel": "Reglas",
       "rulesPlaceholder": "Reglas del torneo, mapas, formato de partidas...",
-      "bracketsFormatLabel": "Formato del cuadro",
       "startDateLabel": "Fecha de inicio",
       "startDatePlaceholder": "Fecha de inicio",
       "streamUrlLabel": "URL de transmisión",
-      "submit": "Crear torneo"
+      "cancel": "Cancelar",
+      "save": "Guardar"
     },
     "page": {
       "allTournaments": "Todos los torneos",

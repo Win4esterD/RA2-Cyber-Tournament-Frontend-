@@ -5,7 +5,7 @@ import type { ErrorResponseType } from '@/modules/shared/global_types/ErrorRespo
 import { useErrorStore } from '@/modules/shared/stores/ErrorStore';
 import { tournamentQueryKeys } from '@/modules/tournaments/consts';
 
-export function useEditTournamentMutation() {
+export function useEditTournamentMutation(onSuccess?: () => void) {
   const setError = useErrorStore((state) => state.setError);
   const queryClient = useQueryClient();
 
@@ -22,6 +22,9 @@ export function useEditTournamentMutation() {
     },
     onSuccess(data) {
       queryClient.setQueryData([tournamentQueryKeys.tournament, data.id], data);
+      if (onSuccess) {
+        onSuccess();
+      }
     },
   });
 
