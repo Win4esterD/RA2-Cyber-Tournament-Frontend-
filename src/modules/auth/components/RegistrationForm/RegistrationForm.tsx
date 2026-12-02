@@ -7,17 +7,10 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useRegistrationSchema } from '@/modules/auth/schemas/RegistrationSchema';
 import type { RegistrationType } from '@/modules/auth/schemas/RegistrationSchema';
-import { authService } from '@/modules/auth/services/authService';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import type { ErrorResponseType } from '@/modules/shared/global_types/ErrorResponseType';
-import { useErrorStore } from '@/modules/shared/stores/ErrorStore';
 import { useTranslations } from 'next-intl';
-import { tokenName, authQueryKeys, tokenStoragePeriod } from '@/modules/auth/consts';
-import { useAuthStore } from '@/modules/auth/AuthStore';
-import { useRouter } from '@/i18n/navigation';
-import Cookies from 'js-cookie';
 import { GoogleAuthButton } from '@/modules/shared/ui/GoogleAuthButton/GoogleAuthButton';
 import { LuUser } from 'react-icons/lu';
+import { useRegistrationMutation } from '@/modules/auth/hooks/useRegistrationMutation';
 
 export function RegistrationForm() {
   const registrationSchema = useRegistrationSchema();
@@ -31,53 +24,9 @@ export function RegistrationForm() {
     resolver: zodResolver(registrationSchema),
   });
 
-  const setAuth = useAuthStore((state) => state.setAuth);
-
   const t = useTranslations('Auth.register');
-  const errorDict = useTranslations('errors');
 
-  const queryClient = useQueryClient();
-
-  const setGlobalError = useErrorStore((state) => state.setError);
-
-  const { push } = useRouter();
-
-  const { mutate, isPending } = useMutation({
-    async mutationFn({
-      email,
-      password,
-      name,
-    }: Omit<RegistrationType, 'repeatPassword'>) {
-      const registrationResponse = await authService.register({ email, password, name });
-      return registrationResponse;
-    },
-    onSuccess({ data }) {
-      const token = data.access_token;
-      Cookies.set(tokenName, token, {
-        sameSite: 'lax',
-        expires: tokenStoragePeriod,
-        secure: process.env.NODE_ENV === 'production',
-      });
-      queryClient.setQueryData(authQueryKeys.user, data);
-      setAuth(token);
-      push('/');
-    },
-    onError(error: ErrorResponseType) {
-      if (error.message === 'User exists') {
-        setError('email', {
-          type: 'server',
-          message: errorDict('userExists'),
-        });
-      } else if (error.message === 'Password must be at least 8 characters long') {
-        setError('password', {
-          type: 'server',
-          message: errorDict('passwordTooShort', { min: 8 }),
-        });
-      } else {
-        setGlobalError(error);
-      }
-    },
-  });
+  const { mutate, isPending } = useRegistrationMutation(setError);
 
   const onSubmit = (data: RegistrationType) => {
     const { email, password, name } = data;
