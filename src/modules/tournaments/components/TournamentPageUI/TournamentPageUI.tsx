@@ -78,6 +78,7 @@ export function TournamentPageUI({ tournamentId, locale }: TournamentPageUIProps
                 title: tournament.title,
               }}
               tournamentId={tournamentId}
+              modalCloseHandler={closeEditTournamentModal}
             />
           )}
         </div>

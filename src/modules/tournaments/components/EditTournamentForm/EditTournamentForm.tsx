@@ -16,11 +16,13 @@ type EditTournamentFormProps = {
     streamUrl: string;
   };
   tournamentId: number;
+  modalCloseHandler?: () => void;
 };
 
 export function EditTournamentForm({
   defaultValues,
   tournamentId,
+  modalCloseHandler,
 }: EditTournamentFormProps) {
   const t = useTranslations('tournaments.editForm');
   const editTournamentSchema = useEditTournamentSchema();
@@ -39,8 +41,15 @@ export function EditTournamentForm({
     resolver: zodResolver(editTournamentSchema),
   });
 
+  const modalCloser = () => {
+    if (modalCloseHandler) {
+      modalCloseHandler();
+    }
+  };
+
   const onSubmit = (tournamentId: number, values: EditTournamentSchemaType) => {
     mutate({ tournamentId, values });
+    modalCloser();
   };
 
   return (
@@ -85,6 +94,7 @@ export function EditTournamentForm({
           <button
             type="button"
             className="px-5 py-2.5 rounded-lg text-sm border border-[#1e2733] text-slate-400 hover:text-slate-200 hover:cursor-pointer transition-colors"
+            onClick={modalCloser}
           >
             Cancel
           </button>
