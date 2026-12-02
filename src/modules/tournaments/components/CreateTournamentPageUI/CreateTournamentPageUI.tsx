@@ -3,34 +3,14 @@ import { CreateTournamentForm } from '@/modules/tournaments/components/CreateTou
 import { BackButton } from '@/modules/shared/ui/BackButton/BackButton';
 import { IconBadge } from '@/modules/shared/ui/IconBadge/IconBadge';
 import { LuTrophy } from 'react-icons/lu';
-import { useMutation } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
-import type { CreateTournamentSchemaType } from '@/modules/tournaments/schemas/useCreateTournamentSchema';
-import { tournamentService } from '@/modules/tournaments/services/tournamentsService';
-import type { ErrorResponseType } from '@/modules/shared/global_types/ErrorResponseType';
-import { useErrorStore } from '@/modules/shared/stores/ErrorStore';
+import { useCreateTournamentMutation } from '@/modules/tournaments/hooks/useCreateTournamentMutation';
 
 export function CreateTournamentPageUI() {
   const t = useTranslations('tournaments.createPage');
   const commonT = useTranslations('common');
-  const setError = useErrorStore((state) => state.setError);
-  const { mutate, isPending } = useMutation({
-    mutationFn: async (data: CreateTournamentSchemaType) => {
-      const serverData = {
-        ...data,
-        startDate: new Date(data.startDate),
-        streamUrl: data.streamUrl !== '' ? data.streamUrl : null,
-      };
-      const response = await tournamentService.createTournament(serverData);
-      return response;
-    },
-    onError(error: ErrorResponseType) {
-      setError(error);
-    },
-    onSuccess() {
-      // TODO ADD redirection to the page of created tournament
-    },
-  });
+
+  const { mutate, isPending } = useCreateTournamentMutation();
 
   return (
     <div className="p-6 lg:p-10 max-w-2xl mx-auto">
