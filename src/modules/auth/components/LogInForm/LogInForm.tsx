@@ -8,17 +8,9 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { LogInType } from '@/modules/auth/schemas/LogInSchema';
 import Link from 'next/link';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { authService } from '@/modules/auth/services/authService';
-import { useErrorStore } from '@/modules/shared/stores/ErrorStore';
-import type { ErrorResponseType } from '@/modules/shared/global_types/ErrorResponseType';
-import { useRouter } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
-import { useAuthStore } from '@/modules/auth/AuthStore';
-import { tokenName, authQueryKeys } from '@/modules/auth';
-import Cookies from 'js-cookie';
 import { GoogleAuthButton } from '@/modules/shared/ui/GoogleAuthButton/GoogleAuthButton';
-import { tokenStoragePeriod } from '@/modules/auth/consts';
+import { useLogInMutation } from '@/modules/auth/hooks/useLogInMutation';
 
 export function LogInForm() {
   const LogInSchema = useLogInSchema();
@@ -30,50 +22,9 @@ export function LogInForm() {
     resolver: zodResolver(LogInSchema),
   });
 
-  const setAuth = useAuthStore((state) => state.setAuth);
-
   const t = useTranslations('Auth.login');
-  const errorDict = useTranslations('errors');
 
-  const router = useRouter();
-
-  const setGlobalError = useErrorStore((state) => state.setError);
-
-  const queryClient = useQueryClient();
-
-  const { mutate, isPending } = useMutation({
-    mutationFn: async (credentials: LogInType) => {
-      const loginResponse = await authService.logIn(credentials);
-
-      return loginResponse.data;
-    },
-    onSuccess: (data) => {
-      const token = data.access_token;
-      queryClient.setQueryData(authQueryKeys.user, data);
-      Cookies.set(tokenName, token, {
-        sameSite: 'lax',
-        expires: tokenStoragePeriod,
-        secure: process.env.NODE_ENV === 'production',
-      });
-      setAuth(token);
-      router.push('/');
-    },
-    onError: (error: ErrorResponseType) => {
-      if (error.message === "The user wasn't found") {
-        setError('email', {
-          type: 'server',
-          message: errorDict('userNotFound'),
-        });
-      } else if (error.message === 'Invalid password') {
-        setError('password', {
-          type: 'server',
-          message: errorDict('invalidPassword'),
-        });
-      } else {
-        setGlobalError(error);
-      }
-    },
-  });
+  const { mutate, isPending } = useLogInMutation(setError);
 
   const onSubmit = (data: LogInType) => {
     mutate(data);
