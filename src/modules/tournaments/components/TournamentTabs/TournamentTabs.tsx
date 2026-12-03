@@ -35,7 +35,7 @@ export function TournamentTabs({ tournament }: TournamentTabsPropsType) {
       selectedTabClassName={selectedClassName}
       defaultFocus={true}
     >
-      <TabList className="flex gap-1 mb-6 border-b border-[#1e2733] overflow-x-auto ">
+      <TabList className="w-full flex flex-wrap gap-1 mb-6 border-b border-[#1e2733] ">
         <Tab className={notSelectedClassName}>
           <LuGitBranch className="w-4 h-4" />
           {t('brackets')}

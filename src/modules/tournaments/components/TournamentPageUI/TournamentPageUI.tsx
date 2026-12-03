@@ -116,7 +116,7 @@ export function TournamentPageUI({ tournamentId, locale }: TournamentPageUIProps
               </span>
             </div>
           </div>
-          <div className="flex gap-2 shrink-0">
+          <div className="flex gap-2 shrink-0 flex-wrap">
             {isHost && (
               <button
                 onClick={openEditTournamentModal}
