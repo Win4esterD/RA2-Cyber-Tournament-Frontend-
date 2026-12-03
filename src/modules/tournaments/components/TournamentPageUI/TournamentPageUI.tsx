@@ -130,7 +130,7 @@ export function TournamentPageUI({ tournamentId, locale }: TournamentPageUIProps
               <LuUserPlus className="w-4 h-4" />
               {t('join')}
             </button>
-            {isHost && (
+            {!tournament?.bracketsWereCreated && isHost && (
               <button className="bg-red-600 hover:bg-red-500 hover:cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed text-white px-5 py-2.5 rounded-lg text-sm font-medium flex items-center gap-2">
                 <LuPlay className="w-4 h-4" />
                 {t('generateBrackets')}
