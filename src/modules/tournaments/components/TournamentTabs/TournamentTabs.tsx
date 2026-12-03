@@ -59,9 +59,7 @@ export function TournamentTabs({ tournament }: TournamentTabsPropsType) {
       </TabList>
 
       <TabPanel>
-        <TournamentBracketsTabPanel
-          bracketsWereCreated={tournament?.bracketsWereCreated}
-        />
+        {tournamentId && <TournamentBracketsTabPanel tournamentId={tournamentId} />}
       </TabPanel>
       <TabPanel>
         <div className="bg-[#0d1219] border border-[#1e2733] rounded-xl p-6 lg:p-8">
