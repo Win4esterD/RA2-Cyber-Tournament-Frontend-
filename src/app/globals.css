@@ -4,3 +4,7 @@
   --color-white-text-primary: #f1f5f9;
   --breakpoint-xs: 30rem;
 }
+
+button:hover {
+  cursor: pointer;
+}
