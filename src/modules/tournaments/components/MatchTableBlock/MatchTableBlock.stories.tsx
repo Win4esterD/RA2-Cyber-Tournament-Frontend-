@@ -25,7 +25,7 @@ export const Primary = {
     playerBName: 'Kike',
     playerAIsBYE: false,
     playerBIsBYE: false,
-    playerAPoints: 1,
+    playerAPoints: 0,
     playerBPoints: 0,
   },
 } satisfies Story;

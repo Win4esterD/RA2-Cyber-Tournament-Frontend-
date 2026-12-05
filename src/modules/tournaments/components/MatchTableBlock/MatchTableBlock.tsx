@@ -1,5 +1,9 @@
 import { LuPen, LuCheck, LuX } from 'react-icons/lu';
 import { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useSubmitPlayerPointsSchema } from '@/modules/tournaments/schemas/useSubmitPlayerPointsSchema';
+import type { SubmitPlayerPointsFormValues } from '@/modules/tournaments/schemas/useSubmitPlayerPointsSchema';
 
 type MatchTableBlockPropsType = {
   bracketsType: 'WB' | 'LB';
@@ -24,7 +28,7 @@ export function MatchTableBlock({
   playerAPoints,
   playerBPoints,
 }: MatchTableBlockPropsType) {
-  const [isForm, setIsForm] = useState(true);
+  const [isForm, setIsForm] = useState(false);
 
   const determinePlayerData = (playerName: string | null, playerIsBYE: boolean) => {
     if (playerIsBYE) return 'BYE';
@@ -36,6 +40,25 @@ export function MatchTableBlock({
   const playerA = determinePlayerData(playerAName, playerAIsBYE);
   const playerB = determinePlayerData(playerBName, playerBIsBYE);
 
+  const submitPlayerPointsSchema = useSubmitPlayerPointsSchema();
+
+  const {
+    register,
+    handleSubmit,
+    getValues,
+    formState: { errors },
+  } = useForm({
+    defaultValues: { playerAPoints, playerBPoints, winsRequired },
+    resolver: zodResolver(submitPlayerPointsSchema),
+  });
+
+  const values = getValues();
+
+  const onSubmit = (data: SubmitPlayerPointsFormValues) => {
+    console.log(data);
+    setIsForm(false);
+  };
+
   return (
     <div className="bg-[#0d1219] border rounded-lg p-3 w-56 transition-all border-[#1e2733]">
       <div className="flex items-center justify-between mb-2">
@@ -44,7 +67,7 @@ export function MatchTableBlock({
             {bracketsType} · {`R ${roundNumber}`}
           </span>
           <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#161d28] text-slate-400">
-            {`First to ${winsRequired}`}
+            {`First to ${values.winsRequired}`}
           </span>
         </div>
         {!isForm && (
@@ -61,7 +84,9 @@ export function MatchTableBlock({
                 {playerAName ? playerA[0] : '?'}
               </div>
               <span className="flex-1 text-xs truncate font-medium">{playerA}</span>
-              <span className="text-sm font-bold tabular-nums">{playerAPoints}</span>
+              <span className="text-sm font-bold tabular-nums">
+                {values.playerAPoints}
+              </span>
             </div>
           </div>
           <div className="space-y-1.5">
@@ -70,31 +95,48 @@ export function MatchTableBlock({
                 {playerBName ? playerB[0] : '?'}
               </div>
               <span className="flex-1 text-xs truncate font-medium">{playerB}</span>
-              <span className="text-sm font-bold tabular-nums">{playerBPoints}</span>
+              <span className="text-sm font-bold tabular-nums">
+                {values.playerBPoints}
+              </span>
             </div>
           </div>
         </div>
       ) : (
-        <div className="space-y-2">
+        <form className="space-y-2" onSubmit={handleSubmit(onSubmit)}>
           <div className="flex items-center gap-2">
             <span className="flex-1 text-xs truncate">{playerA}</span>
             <input
+              {...register('playerAPoints', { valueAsNumber: true })}
               type="number"
               min={0}
               className="w-12 bg-[#0a0e14] border border-[#1e2733] rounded px-2 py-1 text-sm text-center"
             />
           </div>
+          {errors.playerAPoints && (
+            <div className="mt-1 text-[10px] leading-tight text-red-500">
+              {errors.playerAPoints.message}
+            </div>
+          )}
           <div className="flex items-center gap-2">
             <span className="flex-1 text-xs truncate">{playerB}</span>
             <input
+              {...register('playerBPoints', { valueAsNumber: true })}
               type="number"
               min={0}
               className="w-12 bg-[#0a0e14] border border-[#1e2733] rounded px-2 py-1 text-sm text-center"
             />
           </div>
+          {errors.playerBPoints && (
+            <div className="mt-1 text-[10px] leading-tight text-red-500">
+              {errors.playerBPoints.message}
+            </div>
+          )}
           <div className="flex items-center justify-between pt-1 text-[11px] text-slate-500">
             <span>Wins to win</span>
-            <select className="bg-[#0a0e14] border border-[#1e2733] rounded px-2 py-1 text-sm text-slate-200 outline-none focus:border-red-600/50">
+            <select
+              {...register('winsRequired', { valueAsNumber: true })}
+              className="bg-[#0a0e14] border border-[#1e2733] rounded px-2 py-1 text-sm text-slate-200 outline-none focus:border-red-600/50"
+            >
               <option value={1}>1</option>
               <option value={2}>2</option>
               <option value={3}>3</option>
@@ -103,18 +145,22 @@ export function MatchTableBlock({
             </select>
           </div>
           <div className="flex gap-2 pt-1">
-            <button className="flex-1 bg-red-600 hover:bg-red-500 disabled:opacity-40 text-white text-xs py-1.5 rounded flex items-center justify-center gap-1">
+            <button
+              type="submit"
+              className="flex-1 bg-red-600 hover:bg-red-500 disabled:opacity-40 text-white text-xs py-1.5 rounded flex items-center justify-center gap-1"
+            >
               <LuCheck className="w-3 h-3" />
               Save
             </button>
             <button
+              type="button"
               onClick={() => setIsForm(false)}
               className="px-2 bg-[#161d28] hover:bg-[#1e2733] text-slate-400 text-xs py-1.5 rounded"
             >
               <LuX className="w-3 h-3" />
             </button>
           </div>
-        </div>
+        </form>
       )}
     </div>
   );
