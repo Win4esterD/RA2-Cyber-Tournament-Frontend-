@@ -1,4 +1,5 @@
 import { LuPen } from 'react-icons/lu';
+import { useState } from 'react';
 
 type MatchTableBlockPropsType = {
   bracketsType: 'WB' | 'LB';
@@ -23,6 +24,12 @@ export function MatchTableBlock({
   playerAPoints,
   playerBPoints,
 }: MatchTableBlockPropsType) {
+  const [isForm, setIsForm] = useState(false);
+
+  const setFormHandler = () => {
+    setIsForm(!isForm);
+  };
+
   const determinePlayerData = (playerName: string | null, playerIsBYE: boolean) => {
     if (playerIsBYE) return 'BYE';
     if (!playerName) return 'TBD';
@@ -44,28 +51,36 @@ export function MatchTableBlock({
             {`First to ${winsRequired}`}
           </span>
         </div>
-        <button className="hover:cursor-pointer">
-          <LuPen className="w-3.5 h-3.5" />
-        </button>
+        {!isForm && (
+          <button className="hover:cursor-pointer">
+            <LuPen className="w-3.5 h-3.5" onClick={setFormHandler} />
+          </button>
+        )}
       </div>
-      <div className="space-y-1.5">
-        <div className="flex items-center gap-2 px-2 py-1.5 rounded text-slate-300">
-          <div className="w-5 h-5 rounded-full bg-slate-700 flex items-center justify-center text-[9px]">
-            {playerAName ? playerA[0] : '?'}
+      {!isForm ? (
+        <div>
+          <div className="space-y-1.5">
+            <div className="flex items-center gap-2 px-2 py-1.5 rounded text-slate-300">
+              <div className="w-5 h-5 rounded-full bg-slate-700 flex items-center justify-center text-[9px]">
+                {playerAName ? playerA[0] : '?'}
+              </div>
+              <span className="flex-1 text-xs truncate font-medium">{playerA}</span>
+              <span className="text-sm font-bold tabular-nums">{playerAPoints}</span>
+            </div>
           </div>
-          <span className="flex-1 text-xs truncate font-medium">{playerA}</span>
-          <span className="text-sm font-bold tabular-nums">{playerAPoints}</span>
-        </div>
-      </div>
-      <div className="space-y-1.5">
-        <div className="flex items-center gap-2 px-2 py-1.5 rounded text-slate-300">
-          <div className="w-5 h-5 rounded-full bg-slate-700 flex items-center justify-center text-[9px]">
-            {playerBName ? playerB[0] : '?'}
+          <div className="space-y-1.5">
+            <div className="flex items-center gap-2 px-2 py-1.5 rounded text-slate-300">
+              <div className="w-5 h-5 rounded-full bg-slate-700 flex items-center justify-center text-[9px]">
+                {playerBName ? playerB[0] : '?'}
+              </div>
+              <span className="flex-1 text-xs truncate font-medium">{playerB}</span>
+              <span className="text-sm font-bold tabular-nums">{playerBPoints}</span>
+            </div>
           </div>
-          <span className="flex-1 text-xs truncate font-medium">{playerB}</span>
-          <span className="text-sm font-bold tabular-nums">{playerBPoints}</span>
         </div>
-      </div>
+      ) : (
+        <div>Form mode</div>
+      )}
     </div>
   );
 }
