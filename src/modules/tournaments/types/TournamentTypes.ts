@@ -47,14 +47,14 @@ export type UpdateTournamentType = Pick<
   'title' | 'description' | 'startDate' | 'rules' | 'streamUrl'
 >;
 
-enum MatchStatusEnum {
+export enum MatchStatusTypeEnum {
   PENDING = 'PENFIND',
   READY = 'READY',
   IN_PROGRESS = 'IN_PROGRESS',
   COMPLETED = 'COMPLETED',
 }
 
-enum TournamentStageEnum {
+export enum TournamentStageTypeEnum {
   REGULAR = 'REGULAR',
   FINALS = 'FINALS',
 }
@@ -63,19 +63,19 @@ export type TournamentMatch = {
   id: number;
   tournamentId: number;
   roundNumber: number;
-  status: MatchStatusEnum;
-  playerAId: number;
+  status: MatchStatusTypeEnum;
+  playerAId: null | number;
   playerBId: null | number;
   playerAPoints: number;
   playerBPoints: number;
   playerAIsBYE: boolean;
   playerBIsBYE: boolean;
   matchIndex: number;
-  winnerUserId: number;
+  winnerUserId: number | null;
   winsRequired: number;
-  tournamentStage: TournamentStageEnum;
+  tournamentStage: TournamentStageTypeEnum;
   playerA: {
     name: string;
-  };
+  } | null;
   playerB: { name: string } | null;
 };
