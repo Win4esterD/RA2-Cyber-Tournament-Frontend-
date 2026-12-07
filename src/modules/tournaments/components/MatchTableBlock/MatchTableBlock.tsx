@@ -1,9 +1,11 @@
 import { LuPen, LuCheck, LuX } from 'react-icons/lu';
 import { useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useSubmitPlayerPointsSchema } from '@/modules/tournaments/schemas/useSubmitPlayerPointsSchema';
 import type { SubmitPlayerPointsFormValues } from '@/modules/tournaments/schemas/useSubmitPlayerPointsSchema';
+
+const winnerColorStyle = 'bg-red-600/15 text-red-300';
 
 type MatchTableBlockPropsType = {
   bracketsType: 'WB' | 'LB';
@@ -45,14 +47,17 @@ export function MatchTableBlock({
   const {
     register,
     handleSubmit,
-    getValues,
+    control,
     formState: { errors },
   } = useForm({
     defaultValues: { playerAPoints, playerBPoints, winsRequired },
     resolver: zodResolver(submitPlayerPointsSchema),
   });
 
-  const values = getValues();
+  const [currentPlayerAPoints, currentPlayerBPoints, currentWinsRequired] = useWatch({
+    control,
+    name: ['playerAPoints', 'playerBPoints', 'winsRequired'],
+  });
 
   const onSubmit = (data: SubmitPlayerPointsFormValues) => {
     console.log(data);
@@ -67,36 +72,40 @@ export function MatchTableBlock({
             {bracketsType} · {`R ${roundNumber}`}
           </span>
           <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#161d28] text-slate-400">
-            {`First to ${values.winsRequired}`}
+            {`First to ${currentWinsRequired}`}
           </span>
         </div>
         {!isForm && (
-          <button className="hover:cursor-pointer">
-            <LuPen className="w-3.5 h-3.5" onClick={() => setIsForm(true)} />
+          <button onClick={() => setIsForm(true)} className="hover:cursor-pointer">
+            <LuPen className="w-3.5 h-3.5" />
           </button>
         )}
       </div>
       {!isForm ? (
         <div>
           <div className="space-y-1.5">
-            <div className="flex items-center gap-2 px-2 py-1.5 rounded text-slate-300">
+            <div
+              className={`flex items-center gap-2 px-2 py-1.5 rounded ${currentPlayerAPoints !== currentWinsRequired ? 'text-slate-300' : winnerColorStyle}`}
+            >
               <div className="w-5 h-5 rounded-full bg-slate-700 flex items-center justify-center text-[9px]">
                 {playerAName ? playerA[0] : '?'}
               </div>
               <span className="flex-1 text-xs truncate font-medium">{playerA}</span>
               <span className="text-sm font-bold tabular-nums">
-                {values.playerAPoints}
+                {currentPlayerAPoints}
               </span>
             </div>
           </div>
           <div className="space-y-1.5">
-            <div className="flex items-center gap-2 px-2 py-1.5 rounded text-slate-300">
+            <div
+              className={`flex items-center gap-2 px-2 py-1.5 rounded ${currentPlayerBPoints !== currentWinsRequired ? 'text-slate-300' : winnerColorStyle}`}
+            >
               <div className="w-5 h-5 rounded-full bg-slate-700 flex items-center justify-center text-[9px]">
                 {playerBName ? playerB[0] : '?'}
               </div>
               <span className="flex-1 text-xs truncate font-medium">{playerB}</span>
               <span className="text-sm font-bold tabular-nums">
-                {values.playerBPoints}
+                {currentPlayerBPoints}
               </span>
             </div>
           </div>
