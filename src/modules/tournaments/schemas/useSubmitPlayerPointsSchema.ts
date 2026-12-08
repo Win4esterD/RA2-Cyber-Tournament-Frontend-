@@ -1,27 +1,30 @@
 import { z } from 'zod';
+import { useTranslations } from 'next-intl';
 
 export function useSubmitPlayerPointsSchema() {
+  const t = useTranslations('errors');
+
   return z
     .object({
       playerAPoints: z
-        .number({ error: 'Введите число' })
-        .int('Очки должны быть целым числом')
-        .min(0, 'Очки не могут быть отрицательными'),
+        .number({ error: t('enterNumber') })
+        .int(t('pointsMustBeInteger'))
+        .min(0, t('pointsCannotBeNegative')),
       playerBPoints: z
-        .number({ error: 'Введите число' })
-        .int('Очки должны быть целым числом')
-        .min(0, 'Очки не могут быть отрицательными'),
+        .number({ error: t('enterNumber') })
+        .int(t('pointsMustBeInteger'))
+        .min(0, t('pointsCannotBeNegative')),
       winsRequired: z
-        .number({ error: 'Введите число' })
-        .int('Количество побед должно быть целым числом')
-        .min(1, 'Минимум 1 победа для матча'),
+        .number({ error: t('enterNumber') })
+        .int(t('winsRequiredMustBeInteger'))
+        .min(1, t('winsRequiredMin', { min: 1 })),
     })
     .superRefine((data, ctx) => {
       if (data.playerAPoints > data.winsRequired) {
         ctx.addIssue({
           code: 'custom',
           path: ['playerAPoints'],
-          message: `Очки игрока A не могут превышать ${data.winsRequired}`,
+          message: t('playerAPointsMax', { max: data.winsRequired }),
         });
       }
 
@@ -29,7 +32,7 @@ export function useSubmitPlayerPointsSchema() {
         ctx.addIssue({
           code: 'custom',
           path: ['playerBPoints'],
-          message: `Очки игрока B не могут превышать ${data.winsRequired}`,
+          message: t('playerBPointsMax', { max: data.winsRequired }),
         });
       }
 
@@ -40,7 +43,7 @@ export function useSubmitPlayerPointsSchema() {
         ctx.addIssue({
           code: 'custom',
           path: ['playerBPoints'],
-          message: `Оба игрока не могут набрать по ${data.winsRequired} очков`,
+          message: t('bothPlayersCannotReachWins', { max: data.winsRequired }),
         });
       }
     });

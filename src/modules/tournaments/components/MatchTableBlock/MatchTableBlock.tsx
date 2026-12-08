@@ -1,5 +1,6 @@
 import { LuPen, LuCheck, LuX } from 'react-icons/lu';
 import { useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useSubmitPlayerPointsSchema } from '@/modules/tournaments/schemas/useSubmitPlayerPointsSchema';
@@ -30,6 +31,7 @@ export function MatchTableBlock({
   playerAPoints,
   playerBPoints,
 }: MatchTableBlockPropsType) {
+  const t = useTranslations('tournaments.matchBlock');
   const [isForm, setIsForm] = useState(false);
 
   const determinePlayerData = (playerName: string | null, playerIsBYE: boolean) => {
@@ -72,7 +74,7 @@ export function MatchTableBlock({
             {bracketsType} · {`R ${roundNumber}`}
           </span>
           <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#161d28] text-slate-400">
-            {`First to ${currentWinsRequired}`}
+            {t('firstTo', { count: currentWinsRequired })}
           </span>
         </div>
         {!isForm && (
@@ -141,7 +143,7 @@ export function MatchTableBlock({
             </div>
           )}
           <div className="flex items-center justify-between pt-1 text-[11px] text-slate-500">
-            <span>Wins to win</span>
+            <span>{t('winsToWin')}</span>
             <select
               {...register('winsRequired', { valueAsNumber: true })}
               className="bg-[#0a0e14] border border-[#1e2733] rounded px-2 py-1 text-sm text-slate-200 outline-none focus:border-red-600/50"
@@ -159,7 +161,7 @@ export function MatchTableBlock({
               className="flex-1 bg-red-600 hover:bg-red-500 disabled:opacity-40 text-white text-xs py-1.5 rounded flex items-center justify-center gap-1"
             >
               <LuCheck className="w-3 h-3" />
-              Save
+              {t('save')}
             </button>
             <button
               type="button"

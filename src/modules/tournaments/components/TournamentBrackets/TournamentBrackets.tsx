@@ -1,4 +1,5 @@
 import type { ReactElement } from 'react';
+import { useTranslations } from 'next-intl';
 import type { TournamentMatch } from '@/modules/tournaments/types/TournamentTypes';
 import { MatchTableBlock } from '@/modules/tournaments/components/MatchTableBlock/MatchTableBlock';
 
@@ -10,6 +11,7 @@ type TournamentBracketsPropsType = {
 type TableObjType = Record<number, ReactElement[]>;
 
 export function TournamentBrackets({ matches }: TournamentBracketsPropsType) {
+  const t = useTranslations('tournaments.brackets');
   const tableRendered = () => {
     const tableObj: TableObjType = {};
 
@@ -54,17 +56,17 @@ export function TournamentBrackets({ matches }: TournamentBracketsPropsType) {
             <div key={roundNumber} className="flex w-56 shrink-0 flex-col">
               <div className="mb-2 flex h-6 items-center justify-center gap-2">
                 <span className="whitespace-nowrap text-[10px] uppercase tracking-widest text-slate-600">
-                  Round {roundNumber}
+                  {t('round', { number: roundNumber })}
                 </span>
                 <select
                   className="bg-[#161d28] border border-[#1e2733] rounded px-1.5 py-0.5 text-[10px] text-slate-300 outline-none focus:border-red-600/50"
-                  title="How many wins are needed to win a match in this round"
+                  title={t('winsRequiredTitle')}
                 >
-                  <option value={1}>first to 1</option>
-                  <option value={2}>first to 2</option>
-                  <option value={3}>first to 3</option>
-                  <option value={4}>first to 4</option>
-                  <option value={5}>first to 5</option>
+                  {[1, 2, 3, 4, 5].map((count) => (
+                    <option key={count} value={count}>
+                      {t('firstToOption', { count })}
+                    </option>
+                  ))}
                 </select>
               </div>
               <div className="flex flex-1 flex-col justify-around">

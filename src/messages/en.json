@@ -71,7 +71,15 @@
     "startDateRequired": "Start date is required",
     "invalidStartDate": "Invalid start date",
     "startDateInPast": "Start date must be in the future",
-    "invalidStreamUrl": "Enter a valid stream URL (e.g., https://...)"
+    "invalidStreamUrl": "Enter a valid stream URL (e.g., https://...)",
+    "enterNumber": "Enter a number",
+    "pointsMustBeInteger": "Points must be an integer",
+    "pointsCannotBeNegative": "Points cannot be negative",
+    "winsRequiredMustBeInteger": "Wins required must be an integer",
+    "winsRequiredMin": "At least {min} win is required for a match",
+    "playerAPointsMax": "Player A points cannot exceed {max}",
+    "playerBPointsMax": "Player B points cannot exceed {max}",
+    "bothPlayersCannotReachWins": "Both players cannot score {max} points"
   },
   "common": {
     "back": "Back",
@@ -184,6 +192,16 @@
     },
     "participantsTab": {
       "fetchError": "Failed to fetch tournament participants"
+    },
+    "brackets": {
+      "round": "Round {number}",
+      "winsRequiredTitle": "How many wins are needed to win a match in this round",
+      "firstToOption": "first to {count}"
+    },
+    "matchBlock": {
+      "firstTo": "First to {count}",
+      "winsToWin": "Wins to win",
+      "save": "Save"
     }
   }
 }

@@ -71,7 +71,15 @@
     "startDateRequired": "La fecha de inicio es obligatoria",
     "invalidStartDate": "Fecha de inicio inválida",
     "startDateInPast": "La fecha de inicio debe estar en el futuro",
-    "invalidStreamUrl": "Introduce una URL de transmisión válida (por ejemplo, https://...)"
+    "invalidStreamUrl": "Introduce una URL de transmisión válida (por ejemplo, https://...)",
+    "enterNumber": "Introduce un número",
+    "pointsMustBeInteger": "Los puntos deben ser un número entero",
+    "pointsCannotBeNegative": "Los puntos no pueden ser negativos",
+    "winsRequiredMustBeInteger": "Las victorias requeridas deben ser un número entero",
+    "winsRequiredMin": "Se requiere al menos {min} victoria para el partido",
+    "playerAPointsMax": "Los puntos del jugador A no pueden superar {max}",
+    "playerBPointsMax": "Los puntos del jugador B no pueden superar {max}",
+    "bothPlayersCannotReachWins": "Ambos jugadores no pueden alcanzar {max} puntos"
   },
   "common": {
     "back": "Atrás",
@@ -184,6 +192,16 @@
     },
     "participantsTab": {
       "fetchError": "No se pudieron cargar los participantes del torneo"
+    },
+    "brackets": {
+      "round": "Ronda {number}",
+      "winsRequiredTitle": "Cuántas victorias se necesitan para ganar un partido en esta ronda",
+      "firstToOption": "al mejor de {count}"
+    },
+    "matchBlock": {
+      "firstTo": "Al mejor de {count}",
+      "winsToWin": "Victorias para ganar",
+      "save": "Guardar"
     }
   }
 }

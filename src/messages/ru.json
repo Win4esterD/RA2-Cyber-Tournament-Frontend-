@@ -71,7 +71,15 @@
     "startDateRequired": "Укажите дату начала",
     "invalidStartDate": "Некорректная дата начала",
     "startDateInPast": "Дата начала должна быть в будущем",
-    "invalidStreamUrl": "Введите корректную ссылку на трансляцию (например, https://...)"
+    "invalidStreamUrl": "Введите корректную ссылку на трансляцию (например, https://...)",
+    "enterNumber": "Введите число",
+    "pointsMustBeInteger": "Очки должны быть целым числом",
+    "pointsCannotBeNegative": "Очки не могут быть отрицательными",
+    "winsRequiredMustBeInteger": "Количество побед должно быть целым числом",
+    "winsRequiredMin": "Минимум {min} победа для матча",
+    "playerAPointsMax": "Очки игрока A не могут превышать {max}",
+    "playerBPointsMax": "Очки игрока B не могут превышать {max}",
+    "bothPlayersCannotReachWins": "Оба игрока не могут набрать по {max} очков"
   },
   "common": {
     "back": "Назад",
@@ -184,6 +192,16 @@
     },
     "participantsTab": {
       "fetchError": "Не удалось загрузить список участников"
+    },
+    "brackets": {
+      "round": "Раунд {number}",
+      "winsRequiredTitle": "Сколько побед нужно для победы в матче этого раунда",
+      "firstToOption": "до {count}"
+    },
+    "matchBlock": {
+      "firstTo": "До {count}",
+      "winsToWin": "Побед для выигрыша",
+      "save": "Сохранить"
     }
   }
 }
