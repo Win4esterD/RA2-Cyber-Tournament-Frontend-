@@ -2,6 +2,8 @@ import { useTranslations } from 'next-intl';
 import { LuGitBranch } from 'react-icons/lu';
 import { useTournamentMatches } from '@/modules/tournaments/hooks/useTournamentMatches';
 import { useTournamentQuery } from '@/modules/tournaments/hooks/useTournamentQuery';
+import { TournamentBrackets } from '@/modules/tournaments/components/TournamentBrackets/TournamentBrackets';
+import { Loader } from '@/modules/shared/ui/Loader/Loader';
 
 type TournamentBracketsTabPropsType = {
   tournamentId: number;
@@ -15,7 +17,10 @@ export function TournamentBracketsTabPanel({
   const { data: tournament, isFetching } = useTournamentQuery(tournamentId);
   const bracketsWereCreated = tournament?.bracketsWereCreated;
 
-  useTournamentMatches(tournamentId, Boolean(bracketsWereCreated) && !isFetching);
+  const { data: matches, isPending } = useTournamentMatches(
+    tournamentId,
+    Boolean(bracketsWereCreated) && !isFetching,
+  );
 
   return !bracketsWereCreated ? (
     <div className="text-center py-20 text-slate-500">
@@ -25,6 +30,8 @@ export function TournamentBracketsTabPanel({
       </div>
     </div>
   ) : (
-    <div>{t('placeholder')}</div>
+    <div>
+      {isPending ? <Loader /> : matches && <TournamentBrackets matches={matches} />}
+    </div>
   );
 }
