@@ -23,6 +23,8 @@ export function TournamentBrackets({ matches }: TournamentBracketsPropsType) {
       tableObj[match.roundNumber].push(
         <MatchTableBlock
           key={match.id}
+          matchId={match.id}
+          tournamentId={match.tournamentId}
           bracketsType={'WB'}
           playerAName={match.playerA?.name || ''}
           playerBName={match.playerB?.name || ''}

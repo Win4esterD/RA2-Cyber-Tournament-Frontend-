@@ -5,6 +5,7 @@ import type {
   TournamentType,
   UpdateTournamentType,
   TournamentMatch,
+  UpdatePlayerPointsRequestType,
 } from '@/modules/tournaments/types/TournamentTypes';
 import type { ErrorResponseType } from '@/modules/shared/global_types/ErrorResponseType';
 import type { UserParticipantType } from '@/modules/tournaments/types/TournamentTypes';
@@ -60,6 +61,26 @@ export const tournamentService = {
   async getTournamentMatches(tournamentId: number) {
     const response = await apiClient.get<TournamentMatch[]>(
       `/tournaments/${tournamentId}/matches`,
+    );
+    return response.data;
+  },
+
+  async updatePlayerPoints(
+    tournamentId: number,
+    matchId: number,
+    data: UpdatePlayerPointsRequestType,
+  ) {
+    const response = await apiClient.patch<TournamentMatch>(
+      `/tournaments/${tournamentId}/matches/${matchId}`,
+      data,
+    );
+
+    return response.data;
+  },
+
+  async generateSingleEliminationBrackets(tournamentId: number) {
+    const response = await apiClient.post(
+      `tournaments/${tournamentId}/matches/create-single-elimination-brackets`,
     );
     return response.data;
   },

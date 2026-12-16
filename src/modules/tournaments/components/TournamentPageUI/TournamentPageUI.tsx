@@ -17,6 +17,7 @@ import { useAuthQuery } from '@/modules/auth';
 import ReactModal from 'react-modal';
 import { EditTournamentForm } from '@/modules/tournaments/components/EditTournamentForm/EditTournamentForm';
 import { useState } from 'react';
+import { useCreateSingleEliminationBracketsMutation } from '@/modules/tournaments/hooks/useCreateSingleEliminationBracketsMutation';
 
 type TournamentPageUIPropsType = {
   tournamentId: number;
@@ -27,6 +28,11 @@ export function TournamentPageUI({ tournamentId, locale }: TournamentPageUIProps
   const t = useTranslations('tournaments.page');
   const { data: tournament, error } = useTournamentQuery(tournamentId);
   const [isOpened, setIsOpened] = useState(false);
+  const { mutate } = useCreateSingleEliminationBracketsMutation();
+
+  const generateSingleEliminationBrackets = () => {
+    mutate({ tournamentId });
+  };
 
   const openEditTournamentModal = () => {
     setIsOpened(true);
@@ -126,12 +132,17 @@ export function TournamentPageUI({ tournamentId, locale }: TournamentPageUIProps
                 {t('edit')}
               </button>
             )}
-            <button className="bg-green-600 hover:bg-green-500 hover:cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed text-white px-5 py-2.5 rounded-lg text-sm font-medium flex items-center gap-2">
-              <LuUserPlus className="w-4 h-4" />
-              {t('join')}
-            </button>
+            {!tournament?.bracketsWereCreated && (
+              <button className="bg-green-600 hover:bg-green-500 hover:cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed text-white px-5 py-2.5 rounded-lg text-sm font-medium flex items-center gap-2">
+                <LuUserPlus className="w-4 h-4" />
+                {t('join')}
+              </button>
+            )}
             {!tournament?.bracketsWereCreated && isHost && (
-              <button className="bg-red-600 hover:bg-red-500 hover:cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed text-white px-5 py-2.5 rounded-lg text-sm font-medium flex items-center gap-2">
+              <button
+                onClick={generateSingleEliminationBrackets}
+                className="bg-red-600 hover:bg-red-500 hover:cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed text-white px-5 py-2.5 rounded-lg text-sm font-medium flex items-center gap-2"
+              >
                 <LuPlay className="w-4 h-4" />
                 {t('generateBrackets')}
               </button>

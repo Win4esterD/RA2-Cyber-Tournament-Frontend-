@@ -79,3 +79,8 @@ export type TournamentMatch = {
   } | null;
   playerB: { name: string } | null;
 };
+
+export type UpdatePlayerPointsRequestType = {
+  playerAPoints: number;
+  playerBPoints: number;
+};
