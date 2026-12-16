@@ -48,7 +48,7 @@ export type UpdateTournamentType = Pick<
 >;
 
 export enum MatchStatusTypeEnum {
-  PENDING = 'PENFIND',
+  PENDING = 'PENDING',
   READY = 'READY',
   IN_PROGRESS = 'IN_PROGRESS',
   COMPLETED = 'COMPLETED',
