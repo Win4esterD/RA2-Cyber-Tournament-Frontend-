@@ -5,10 +5,13 @@ import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useSubmitPlayerPointsSchema } from '@/modules/tournaments/schemas/useSubmitPlayerPointsSchema';
 import type { SubmitPlayerPointsFormValues } from '@/modules/tournaments/schemas/useSubmitPlayerPointsSchema';
+import { useUpdatePlayerPointsMutation } from '@/modules/tournaments/hooks/useUpdatePlayerPointsMutation';
 
 const winnerColorStyle = 'bg-red-600/15 text-red-300';
 
 type MatchTableBlockPropsType = {
+  matchId: number;
+  tournamentId: number;
   bracketsType: 'WB' | 'LB';
   roundNumber: number;
   winsRequired: number;
@@ -30,6 +33,8 @@ export function MatchTableBlock({
   playerBIsBYE,
   playerAPoints,
   playerBPoints,
+  matchId,
+  tournamentId,
 }: MatchTableBlockPropsType) {
   const t = useTranslations('tournaments.matchBlock');
   const [isForm, setIsForm] = useState(false);
@@ -61,8 +66,11 @@ export function MatchTableBlock({
     name: ['playerAPoints', 'playerBPoints', 'winsRequired'],
   });
 
+  const { mutate } = useUpdatePlayerPointsMutation();
+
   const onSubmit = (data: SubmitPlayerPointsFormValues) => {
-    console.log(data);
+    const { playerAPoints, playerBPoints } = data;
+    mutate({ tournamentId, matchId, values: { playerAPoints, playerBPoints } });
     setIsForm(false);
   };
 
@@ -142,7 +150,8 @@ export function MatchTableBlock({
               {errors.playerBPoints.message}
             </div>
           )}
-          <div className="flex items-center justify-between pt-1 text-[11px] text-slate-500">
+          {/* TODO: ability to change number of required wins in specific match will be added in the future */}
+          {/* <div className="flex items-center justify-between pt-1 text-[11px] text-slate-500">
             <span>{t('winsToWin')}</span>
             <select
               {...register('winsRequired', { valueAsNumber: true })}
@@ -154,7 +163,7 @@ export function MatchTableBlock({
               <option value={4}>4</option>
               <option value={5}>5</option>
             </select>
-          </div>
+          </div> */}
           <div className="flex gap-2 pt-1">
             <button
               type="submit"
