@@ -24,9 +24,10 @@ export function useCreateSingleEliminationBracketsMutation() {
     onError(error: ErrorResponseType) {
       setError(error);
     },
-    onSuccess(data) {
+    onSuccess() {
       // Update the matches query with the newly created brackets
-      queryClient.setQueryData([tournamentQueryKeys.matches], data);
+      queryClient.invalidateQueries({ queryKey: [tournamentQueryKeys.matches] });
+      queryClient.invalidateQueries({ queryKey: [tournamentQueryKeys.tournament] });
     },
   });
 }
