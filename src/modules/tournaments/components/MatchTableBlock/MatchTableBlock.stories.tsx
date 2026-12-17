@@ -4,25 +4,55 @@ import {
   TournamentStageTypeEnum,
   MatchStatusTypeEnum,
 } from '@/modules/tournaments/types/TournamentTypes';
+import { useTournamentsStore } from '@/modules/tournaments/TournamentsStore';
+import { useEffect } from 'react';
+
+type StoryProps = React.ComponentProps<typeof MatchTableBlock> & {
+  isUserHost?: boolean;
+};
+
+const initialStoreState = useTournamentsStore.getInitialState();
 
 const meta = {
   component: MatchTableBlock,
+  args: {
+    isUserHost: false,
+  },
+  argTypes: {
+    isUserHost: {
+      control: 'boolean',
+      description: 'Флаг хоста турнира из useTournamentsStore',
+    },
+  },
   decorators: [
-    (Story) => (
-      <div className="w-full flex justify-center">
-        <Story />
-      </div>
-    ),
+    (Story, context) => {
+      const isUserHost = context.args.isUserHost ?? false;
+
+      useEffect(() => {
+        useTournamentsStore.setState({ isUserHost });
+
+        // Сброс store при размонтировании / переключении истории
+        return () => {
+          useTournamentsStore.setState(initialStoreState, true);
+        };
+      }, [isUserHost]);
+
+      return (
+        <div className="w-full flex justify-center">
+          <Story />
+        </div>
+      );
+    },
   ],
-} satisfies Meta<typeof MatchTableBlock>;
+} satisfies Meta<StoryProps>;
 
 export default meta;
 
 type Story = StoryObj<typeof meta>;
-
 export const Primary = {
   args: {
     bracketsType: 'WB',
+    isUserHost: true,
     match: {
       id: 1,
       tournamentId: 1,
@@ -51,6 +81,7 @@ export const Primary = {
 export const MatchInProgressWithScore = {
   args: {
     bracketsType: 'WB',
+    isUserHost: true,
     match: {
       id: 2,
       tournamentId: 1,
@@ -79,6 +110,7 @@ export const MatchInProgressWithScore = {
 export const CompletedMatch = {
   args: {
     bracketsType: 'WB',
+    isUserHost: true,
     match: {
       id: 3,
       tournamentId: 1,
@@ -107,6 +139,7 @@ export const CompletedMatch = {
 export const ByeMatch = {
   args: {
     bracketsType: 'WB',
+    isUserHost: true,
     match: {
       id: 5,
       tournamentId: 1,
