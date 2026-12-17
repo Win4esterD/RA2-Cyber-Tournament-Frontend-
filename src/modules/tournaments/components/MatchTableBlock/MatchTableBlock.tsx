@@ -7,7 +7,10 @@ import { useSubmitPlayerPointsSchema } from '@/modules/tournaments/schemas/useSu
 import type { SubmitPlayerPointsFormValues } from '@/modules/tournaments/schemas/useSubmitPlayerPointsSchema';
 import { useUpdatePlayerPointsMutation } from '@/modules/tournaments/hooks/useUpdatePlayerPointsMutation';
 import { useTournamentsStore } from '@/modules/tournaments/TournamentsStore';
-import type { TournamentMatch } from '@/modules/tournaments/types/TournamentTypes';
+import {
+  MatchStatusTypeEnum,
+  type TournamentMatch,
+} from '@/modules/tournaments/types/TournamentTypes';
 
 const winnerColorStyle = 'bg-red-600/15 text-red-300';
 
@@ -16,7 +19,7 @@ type MatchTableBlockPropsType = {
   match: TournamentMatch;
 };
 
-export function MatchTableBlock({bracketsType, match}: MatchTableBlockPropsType) {
+export function MatchTableBlock({ bracketsType, match }: MatchTableBlockPropsType) {
   const t = useTranslations('tournaments.matchBlock');
   const [isForm, setIsForm] = useState(false);
   const isHost = useTournamentsStore((state) => state.isUserHost);
@@ -32,9 +35,12 @@ export function MatchTableBlock({bracketsType, match}: MatchTableBlockPropsType)
     id: matchId,
     roundNumber,
     winsRequired,
+    status,
   } = match;
 
   const submitPlayerPointsSchema = useSubmitPlayerPointsSchema();
+
+  const isMatchCompleted = status === MatchStatusTypeEnum.COMPLETED;
 
   const determinePlayerData = (playerName: string | null, playerIsBYE: boolean) => {
     if (playerIsBYE) return 'BYE';
@@ -80,7 +86,7 @@ export function MatchTableBlock({bracketsType, match}: MatchTableBlockPropsType)
             {t('firstTo', { count: currentWinsRequired })}
           </span>
         </div>
-        {isHost && !isForm && (
+        {isHost && !isMatchCompleted && !isForm && (
           <button onClick={() => setIsForm(true)} className="hover:cursor-pointer">
             <LuPen className="w-3.5 h-3.5" />
           </button>
