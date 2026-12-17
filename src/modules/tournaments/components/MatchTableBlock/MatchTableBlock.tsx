@@ -76,7 +76,9 @@ export function MatchTableBlock({ bracketsType, match }: MatchTableBlockPropsTyp
   };
 
   return (
-    <div className="bg-[#0d1219] border rounded-lg p-3 w-56 transition-all border-[#1e2733]">
+    <div
+      className={`bg-[#0d1219] border rounded-lg p-3 w-56 transition-all ${!isMatchCompleted ? 'border-[#1e2733]' : 'border-red-600/40'}`}
+    >
       <div className="flex items-center justify-between mb-2">
         <div className="flex items-center gap-2">
           <span className="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">
