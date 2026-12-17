@@ -6,38 +6,35 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useSubmitPlayerPointsSchema } from '@/modules/tournaments/schemas/useSubmitPlayerPointsSchema';
 import type { SubmitPlayerPointsFormValues } from '@/modules/tournaments/schemas/useSubmitPlayerPointsSchema';
 import { useUpdatePlayerPointsMutation } from '@/modules/tournaments/hooks/useUpdatePlayerPointsMutation';
+import { useTournamentsStore } from '@/modules/tournaments/TournamentsStore';
+import type { TournamentMatch } from '@/modules/tournaments/types/TournamentTypes';
 
 const winnerColorStyle = 'bg-red-600/15 text-red-300';
 
 type MatchTableBlockPropsType = {
-  matchId: number;
-  tournamentId: number;
   bracketsType: 'WB' | 'LB';
-  roundNumber: number;
-  winsRequired: number;
-  playerAName: string | null;
-  playerBName: string | null;
-  playerAIsBYE: boolean;
-  playerBIsBYE: boolean;
-  playerAPoints: number;
-  playerBPoints: number;
+  match: TournamentMatch;
 };
 
-export function MatchTableBlock({
-  bracketsType,
-  roundNumber,
-  winsRequired,
-  playerAName,
-  playerBName,
-  playerAIsBYE,
-  playerBIsBYE,
-  playerAPoints,
-  playerBPoints,
-  matchId,
-  tournamentId,
-}: MatchTableBlockPropsType) {
+export function MatchTableBlock({bracketsType, match}: MatchTableBlockPropsType) {
   const t = useTranslations('tournaments.matchBlock');
   const [isForm, setIsForm] = useState(false);
+  const isHost = useTournamentsStore((state) => state.isUserHost);
+
+  const {
+    playerA,
+    playerB,
+    playerAIsBYE,
+    playerBIsBYE,
+    playerAPoints,
+    playerBPoints,
+    tournamentId,
+    id: matchId,
+    roundNumber,
+    winsRequired,
+  } = match;
+
+  const submitPlayerPointsSchema = useSubmitPlayerPointsSchema();
 
   const determinePlayerData = (playerName: string | null, playerIsBYE: boolean) => {
     if (playerIsBYE) return 'BYE';
@@ -46,10 +43,8 @@ export function MatchTableBlock({
     return playerName;
   };
 
-  const playerA = determinePlayerData(playerAName, playerAIsBYE);
-  const playerB = determinePlayerData(playerBName, playerBIsBYE);
-
-  const submitPlayerPointsSchema = useSubmitPlayerPointsSchema();
+  const playerAName = determinePlayerData(playerA?.name || '', playerAIsBYE);
+  const playerBName = determinePlayerData(playerB?.name || '', playerBIsBYE);
 
   const {
     register,
@@ -85,7 +80,7 @@ export function MatchTableBlock({
             {t('firstTo', { count: currentWinsRequired })}
           </span>
         </div>
-        {!isForm && (
+        {isHost && !isForm && (
           <button onClick={() => setIsForm(true)} className="hover:cursor-pointer">
             <LuPen className="w-3.5 h-3.5" />
           </button>
@@ -98,9 +93,11 @@ export function MatchTableBlock({
               className={`flex items-center gap-2 px-2 py-1.5 rounded ${currentPlayerAPoints !== currentWinsRequired ? 'text-slate-300' : winnerColorStyle}`}
             >
               <div className="w-5 h-5 rounded-full bg-slate-700 flex items-center justify-center text-[9px]">
-                {playerAName ? playerA[0] : '?'}
+                {playerAName ? playerAName[0] : '?'}
               </div>
-              <span className="flex-1 text-xs truncate font-medium">{playerA}</span>
+              <span className="flex-1 text-xs truncate font-medium">
+                {playerAName || '?'}
+              </span>
               <span className="text-sm font-bold tabular-nums">
                 {currentPlayerAPoints}
               </span>
@@ -111,9 +108,11 @@ export function MatchTableBlock({
               className={`flex items-center gap-2 px-2 py-1.5 rounded ${currentPlayerBPoints !== currentWinsRequired ? 'text-slate-300' : winnerColorStyle}`}
             >
               <div className="w-5 h-5 rounded-full bg-slate-700 flex items-center justify-center text-[9px]">
-                {playerBName ? playerB[0] : '?'}
+                {playerBName ? playerBName[0] : '?'}
               </div>
-              <span className="flex-1 text-xs truncate font-medium">{playerB}</span>
+              <span className="flex-1 text-xs truncate font-medium">
+                {playerBName || '?'}
+              </span>
               <span className="text-sm font-bold tabular-nums">
                 {currentPlayerBPoints}
               </span>
@@ -123,7 +122,7 @@ export function MatchTableBlock({
       ) : (
         <form className="space-y-2" onSubmit={handleSubmit(onSubmit)}>
           <div className="flex items-center gap-2">
-            <span className="flex-1 text-xs truncate">{playerA}</span>
+            <span className="flex-1 text-xs truncate">{playerAName || 'TBD'}</span>
             <input
               {...register('playerAPoints', { valueAsNumber: true })}
               type="number"
@@ -137,7 +136,7 @@ export function MatchTableBlock({
             </div>
           )}
           <div className="flex items-center gap-2">
-            <span className="flex-1 text-xs truncate">{playerB}</span>
+            <span className="flex-1 text-xs truncate">{playerBName || 'TBD'}</span>
             <input
               {...register('playerBPoints', { valueAsNumber: true })}
               type="number"

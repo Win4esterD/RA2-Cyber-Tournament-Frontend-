@@ -18,6 +18,8 @@ import ReactModal from 'react-modal';
 import { EditTournamentForm } from '@/modules/tournaments/components/EditTournamentForm/EditTournamentForm';
 import { useState } from 'react';
 import { useCreateSingleEliminationBracketsMutation } from '@/modules/tournaments/hooks/useCreateSingleEliminationBracketsMutation';
+import { useTournamentsStore } from '@/modules/tournaments/TournamentsStore';
+import { useEffect } from 'react';
 
 type TournamentPageUIPropsType = {
   tournamentId: number;
@@ -29,6 +31,7 @@ export function TournamentPageUI({ tournamentId, locale }: TournamentPageUIProps
   const { data: tournament, error } = useTournamentQuery(tournamentId);
   const [isOpened, setIsOpened] = useState(false);
   const { mutate } = useCreateSingleEliminationBracketsMutation();
+  const setIsUserHost = useTournamentsStore((state) => state.setIsUserHost);
 
   const generateSingleEliminationBrackets = () => {
     mutate({ tournamentId });
@@ -46,7 +49,11 @@ export function TournamentPageUI({ tournamentId, locale }: TournamentPageUIProps
   const { data: userData } = useAuthQuery();
   const userId = userData?.user.id;
   const hostId = tournament?.userId;
-  const isHost = userId && userId === hostId;
+  const isHost = Boolean(userId) && userId === hostId;
+
+  useEffect(() => {
+    setIsUserHost(isHost);
+  }, [isHost, setIsUserHost]);
 
   if (error) {
     return <div>{t('notFound')}</div>;
