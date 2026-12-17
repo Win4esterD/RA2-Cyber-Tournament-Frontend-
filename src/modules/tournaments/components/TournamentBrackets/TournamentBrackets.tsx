@@ -24,16 +24,6 @@ export function TournamentBrackets({ matches }: TournamentBracketsPropsType) {
         <MatchTableBlock
           key={match.id}
           bracketsType={'WB'}
-          // matchId={match.id}
-          // tournamentId={match.tournamentId}
-          // playerAName={match.playerA?.name || ''}
-          // playerBName={match.playerB?.name || ''}
-          // playerAIsBYE={match.playerAIsBYE}
-          // playerBIsBYE={match.playerBIsBYE}
-          // playerAPoints={match.playerAPoints}
-          // playerBPoints={match.playerBPoints}
-          // roundNumber={match.roundNumber}
-          // winsRequired={match.winsRequired}
           match={match}
         />,
       );
