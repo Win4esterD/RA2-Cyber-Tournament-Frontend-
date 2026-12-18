@@ -589,6 +589,7 @@ const mockTournamentMatches: TournamentMatch[] = [
 
 export const Primary = {
   args: {
+    tournamentId: 1,
     matches: mockTournamentMatches,
   },
 } satisfies Story;
