@@ -31,7 +31,11 @@ export function TournamentBracketsTabPanel({
     </div>
   ) : (
     <div>
-      {isPending ? <Loader /> : matches && <TournamentBrackets matches={matches} />}
+      {isPending ? (
+        <Loader />
+      ) : (
+        matches && <TournamentBrackets matches={matches} tournamentId={tournamentId} />
+      )}
     </div>
   );
 }

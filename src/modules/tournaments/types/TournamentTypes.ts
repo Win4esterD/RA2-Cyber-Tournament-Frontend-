@@ -84,3 +84,8 @@ export type UpdatePlayerPointsRequestType = {
   playerAPoints: number;
   playerBPoints: number;
 };
+
+export type UpdateNumberOfRequiredWinsInRoundRequestType = {
+  requiredWins: number;
+  roundNumber: number;
+};

@@ -2,30 +2,48 @@ import type { ReactElement } from 'react';
 import { useTranslations } from 'next-intl';
 import type { TournamentMatch } from '@/modules/tournaments/types/TournamentTypes';
 import { MatchTableBlock } from '@/modules/tournaments/components/MatchTableBlock/MatchTableBlock';
+import { useChangeNumberOfRequiredWinsInRoundMutation } from '@/modules/tournaments/hooks/useChangeNumberOfRequiredWinsInRoundMutation';
 
 type TournamentBracketsPropsType = {
   matches: TournamentMatch[];
+  tournamentId: number;
 };
 
 // Используем ReactElement[] для массива готовых JSX-компонентов
-type TableObjType = Record<number, ReactElement[]>;
+type RoundDataType = {
+  matches: ReactElement[];
+  winsRequired: number;
+};
 
-export function TournamentBrackets({ matches }: TournamentBracketsPropsType) {
+type TableObjType = Record<number, RoundDataType>;
+
+export function TournamentBrackets({
+  matches,
+  tournamentId,
+}: TournamentBracketsPropsType) {
   const t = useTranslations('tournaments.brackets');
+  const { mutate } = useChangeNumberOfRequiredWinsInRoundMutation();
+
+  const changeNumberOfRequiredWinsInRound = (
+    requiredWins: number,
+    roundNumber: number,
+  ) => {
+    mutate({ tournamentId, requiredWins, roundNumber });
+  };
+
   const tableRendered = () => {
     const tableObj: TableObjType = {};
 
     matches.forEach((match) => {
       if (!tableObj[match.roundNumber]) {
-        tableObj[match.roundNumber] = [];
+        tableObj[match.roundNumber] = {
+          matches: [],
+          winsRequired: match.winsRequired,
+        };
       }
 
-      tableObj[match.roundNumber].push(
-        <MatchTableBlock
-          key={match.id}
-          bracketsType={'WB'}
-          match={match}
-        />,
+      tableObj[match.roundNumber].matches.push(
+        <MatchTableBlock key={match.id} bracketsType={'WB'} match={match} />,
       );
     });
 
@@ -37,24 +55,33 @@ export function TournamentBrackets({ matches }: TournamentBracketsPropsType) {
   return (
     <div className="overflow-x-auto pb-2">
       <div className="flex items-stretch gap-6">
-        {roundEntries.map(([roundNumber, matchComponents], roundIdx) => {
-          const isLastRound = roundIdx === roundEntries.length - 1;
-          const matchPairs: ReactElement[][] = [];
+        {roundEntries.map(
+          ([roundNumber, { matches: matchComponents, winsRequired }], roundIdx) => {
+            const isLastRound = roundIdx === roundEntries.length - 1;
+            const matchPairs: ReactElement[][] = [];
 
-          for (let i = 0; i < matchComponents.length; i += 2) {
-            matchPairs.push(matchComponents.slice(i, i + 2));
-          }
+            for (let i = 0; i < matchComponents.length; i += 2) {
+              matchPairs.push(matchComponents.slice(i, i + 2));
+            }
 
-          return (
-            <div key={roundNumber} className="flex w-56 shrink-0 flex-col">
-              <div className="mb-2 flex h-6 items-center justify-center gap-2">
-                <span className="whitespace-nowrap text-[10px] uppercase tracking-widest text-slate-600">
-                  {t('round', { number: roundNumber })}
-                </span>
-                <select
-                  className="bg-[#161d28] border border-[#1e2733] rounded px-1.5 py-0.5 text-[10px] text-slate-300 outline-none focus:border-red-600/50"
-                  title={t('winsRequiredTitle')}
-                >
+            return (
+              <div key={roundNumber} className="flex w-56 shrink-0 flex-col">
+                <div className="mb-2 flex h-6 items-center justify-center gap-2">
+                  <span className="whitespace-nowrap text-[10px] uppercase tracking-widest text-slate-600">
+                    {t('round', { number: roundNumber })}
+                  </span>
+                  <select
+                    className="bg-[#161d28] border border-[#1e2733] rounded px-1.5 py-0.5 text-[10px] text-slate-300 outline-none focus:border-red-600/50"
+                    title={t('winsRequiredTitle')}
+                    value={winsRequired}
+                    onChange={(e) => {
+                      const requiredWins = parseInt(e.currentTarget.value);
+                      changeNumberOfRequiredWinsInRound(
+                        requiredWins,
+                        parseInt(roundNumber),
+                      );
+                    }}
+                  >
                   {[1, 2, 3, 4, 5].map((count) => (
                     <option key={count} value={count}>
                       {t('firstToOption', { count })}

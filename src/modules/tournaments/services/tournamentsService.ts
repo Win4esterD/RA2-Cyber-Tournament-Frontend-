@@ -6,6 +6,7 @@ import type {
   UpdateTournamentType,
   TournamentMatch,
   UpdatePlayerPointsRequestType,
+  UpdateNumberOfRequiredWinsInRoundRequestType,
 } from '@/modules/tournaments/types/TournamentTypes';
 import type { ErrorResponseType } from '@/modules/shared/global_types/ErrorResponseType';
 import type { UserParticipantType } from '@/modules/tournaments/types/TournamentTypes';
@@ -85,9 +86,13 @@ export const tournamentService = {
     return response.data;
   },
 
-  async changeNumberOfRequiredWinsInRound(tournamentId: number) {
+  async changeNumberOfRequiredWinsInRound(
+    tournamentId: number,
+    data: UpdateNumberOfRequiredWinsInRoundRequestType,
+  ) {
     const response = await apiClient.patch(
       `tournaments/${tournamentId}/matches/change-number-of-required-wins-in-round`,
+      data,
     );
     return response.data;
   },

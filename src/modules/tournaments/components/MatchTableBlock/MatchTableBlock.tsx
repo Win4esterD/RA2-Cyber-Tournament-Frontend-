@@ -23,7 +23,6 @@ export function MatchTableBlock({ bracketsType, match }: MatchTableBlockPropsTyp
   const t = useTranslations('tournaments.matchBlock');
   const [isForm, setIsForm] = useState(false);
   const isHost = useTournamentsStore((state) => state.isUserHost);
-
   const {
     playerA,
     playerB,
@@ -37,7 +36,6 @@ export function MatchTableBlock({ bracketsType, match }: MatchTableBlockPropsTyp
     winsRequired,
     status,
   } = match;
-
   const submitPlayerPointsSchema = useSubmitPlayerPointsSchema();
 
   const isMatchCompleted = status === MatchStatusTypeEnum.COMPLETED;
@@ -58,7 +56,7 @@ export function MatchTableBlock({ bracketsType, match }: MatchTableBlockPropsTyp
     control,
     formState: { errors },
   } = useForm({
-    defaultValues: { playerAPoints, playerBPoints, winsRequired },
+    values: { playerAPoints, playerBPoints, winsRequired },
     resolver: zodResolver(submitPlayerPointsSchema),
   });
 
