@@ -84,4 +84,11 @@ export const tournamentService = {
     );
     return response.data;
   },
+
+  async changeNumberOfRequiredWinsInRound(tournamentId: number) {
+    const response = await apiClient.patch(
+      `tournaments/${tournamentId}/matches/change-number-of-required-wins-in-round`,
+    );
+    return response.data;
+  },
 };
