@@ -98,7 +98,7 @@ export function MatchTableBlock({ bracketsType, match }: MatchTableBlockPropsTyp
         <div>
           <div className="space-y-1.5">
             <div
-              className={`flex items-center gap-2 px-2 py-1.5 rounded ${currentPlayerAPoints !== currentWinsRequired ? 'text-slate-300' : winnerColorStyle}`}
+              className={`flex items-center gap-2 px-2 py-1.5 rounded ${currentPlayerAPoints === currentWinsRequired || playerBIsBYE ? winnerColorStyle : 'text-slate-300'}`}
             >
               <div className="w-5 h-5 rounded-full bg-slate-700 flex items-center justify-center text-[9px]">
                 {playerAName ? playerAName[0] : '?'}
@@ -113,7 +113,7 @@ export function MatchTableBlock({ bracketsType, match }: MatchTableBlockPropsTyp
           </div>
           <div className="space-y-1.5">
             <div
-              className={`flex items-center gap-2 px-2 py-1.5 rounded ${currentPlayerBPoints !== currentWinsRequired ? 'text-slate-300' : winnerColorStyle}`}
+              className={`flex items-center gap-2 px-2 py-1.5 rounded ${currentPlayerBPoints === currentWinsRequired || playerAIsBYE ? winnerColorStyle : 'text-slate-300'}`}
             >
               <div className="w-5 h-5 rounded-full bg-slate-700 flex items-center justify-center text-[9px]">
                 {playerBName ? playerBName[0] : '?'}
