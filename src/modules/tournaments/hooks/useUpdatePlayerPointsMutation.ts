@@ -27,8 +27,8 @@ export function useUpdatePlayerPointsMutation() {
     onError(error: ErrorResponseType) {
       setError(error);
     },
-    onSuccess(data) {
-      queryClient.setQueryData([tournamentQueryKeys.matches, data.id], data);
+    onSuccess() {
+      queryClient.invalidateQueries({ queryKey: [tournamentQueryKeys.matches] });
     },
   });
 }
