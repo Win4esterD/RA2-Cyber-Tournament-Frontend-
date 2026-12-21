@@ -87,7 +87,7 @@ export function MatchTableBlock({ bracketsType, match }: MatchTableBlockPropsTyp
             {t('firstTo', { count: currentWinsRequired })}
           </span>
         </div>
-        {isHost && !isMatchCompleted && !isForm && (
+        {isHost && !isMatchCompleted && playerA && playerB && !isForm && (
           <button onClick={() => setIsForm(true)} className="hover:cursor-pointer">
             <LuPen className="w-3.5 h-3.5" />
           </button>
