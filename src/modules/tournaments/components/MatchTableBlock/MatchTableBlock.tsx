@@ -155,20 +155,6 @@ export function MatchTableBlock({ bracketsType, match }: MatchTableBlockPropsTyp
               {errors.playerBPoints.message}
             </div>
           )}
-          {/* TODO: ability to change number of required wins in specific match will be added in the future */}
-          {/* <div className="flex items-center justify-between pt-1 text-[11px] text-slate-500">
-            <span>{t('winsToWin')}</span>
-            <select
-              {...register('winsRequired', { valueAsNumber: true })}
-              className="bg-[#0a0e14] border border-[#1e2733] rounded px-2 py-1 text-sm text-slate-200 outline-none focus:border-red-600/50"
-            >
-              <option value={1}>1</option>
-              <option value={2}>2</option>
-              <option value={3}>3</option>
-              <option value={4}>4</option>
-              <option value={5}>5</option>
-            </select>
-          </div> */}
           <div className="flex gap-2 pt-1">
             <button
               type="submit"
