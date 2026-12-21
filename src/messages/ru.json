@@ -140,6 +140,15 @@
     "FIVE_STAR_GENERAL": "Генерал пяти звёзд",
     "COMMANDER_IN_CHIEF": "Верховный главнокомандующий"
   },
+  "filter": {
+    "searchPlaceholder": "Поиск турниров...",
+    "tournamentStatus": {
+      "all": "Все",
+      "registration": "Регистрация",
+      "ongoing": "Продолжаются",
+      "completed": "Завершены"
+    }
+  },
   "tournaments": {
     "createPage": {
       "title": "Новый турнир",

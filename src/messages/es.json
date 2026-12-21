@@ -140,6 +140,15 @@
     "FIVE_STAR_GENERAL": "General de cinco estrellas",
     "COMMANDER_IN_CHIEF": "Comandante en jefe"
   },
+  "filter": {
+    "searchPlaceholder": "Buscar torneos...",
+    "tournamentStatus": {
+      "all": "Todos",
+      "registration": "Registro",
+      "ongoing": "En progreso",
+      "completed": "Completados"
+    }
+  },
   "tournaments": {
     "createPage": {
       "title": "Nuevo torneo",

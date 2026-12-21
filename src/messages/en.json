@@ -140,6 +140,15 @@
     "FIVE_STAR_GENERAL": "Five-Star General",
     "COMMANDER_IN_CHIEF": "Commander-in-Chief"
   },
+  "filter": {
+    "searchPlaceholder": "Search tournaments...",
+    "tournamentStatus": {
+      "all": "All",
+      "registration": "Registration",
+      "ongoing": "Ongoing",
+      "completed": "Completed"
+    }
+  },
   "tournaments": {
     "createPage": {
       "title": "New Tournament",

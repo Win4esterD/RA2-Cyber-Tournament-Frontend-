@@ -2,6 +2,7 @@
 import { Input } from '@/modules/shared/ui/Input/Input';
 import { useForm, useWatch } from 'react-hook-form';
 import { LuSearch } from 'react-icons/lu';
+import { useTranslations } from 'next-intl';
 
 type TournamentStatusFilter = 'all' | 'registration' | 'ongoing' | 'completed';
 
@@ -12,6 +13,7 @@ const inactiveButtonStyle =
   'px-4 py-2.5 rounded-lg text-sm font-medium transition-colors bg-[#0d1219] border border-[#1e2733] text-slate-400 hover:text-slate-200';
 
 export function TournamentFilter() {
+  const t = useTranslations('filter');
   const { control, setValues } = useForm({
     defaultValues: {
       tournamentName: '',
@@ -35,7 +37,7 @@ export function TournamentFilter() {
         <Input
           controllerProps={{ name: 'tournamentName', control }}
           Icon={LuSearch}
-          placeholder="Search tournaments..."
+          placeholder={t('searchPlaceholder')}
         />
       </div>
       <div className="flex gap-2">
@@ -43,25 +45,25 @@ export function TournamentFilter() {
           onClick={() => setTournamentStatusFilter('all')}
           className={setActiveButtonStyles('all')}
         >
-          All
+          {t('tournamentStatus.all')}
         </button>
         <button
           onClick={() => setTournamentStatusFilter('registration')}
           className={setActiveButtonStyles('registration')}
         >
-          Registration
+          {t('tournamentStatus.registration')}
         </button>
         <button
           onClick={() => setTournamentStatusFilter('ongoing')}
           className={setActiveButtonStyles('ongoing')}
         >
-          Ongoing
+          {t('tournamentStatus.ongoing')}
         </button>
         <button
           onClick={() => setTournamentStatusFilter('completed')}
           className={setActiveButtonStyles('completed')}
         >
-          Completed
+          {t('tournamentStatus.completed')}
         </button>
       </div>
     </div>
