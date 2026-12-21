@@ -66,11 +66,11 @@ export function MatchTableBlock({ bracketsType, match }: MatchTableBlockPropsTyp
     name: ['playerAPoints', 'playerBPoints', 'winsRequired'],
   });
 
-  const { mutate } = useUpdatePlayerPointsMutation();
+  const { mutate, isPending } = useUpdatePlayerPointsMutation();
 
-  const onSubmit = (data: SubmitPlayerPointsFormValues) => {
+  const onSubmit = async (data: SubmitPlayerPointsFormValues) => {
     const { playerAPoints, playerBPoints } = data;
-    mutate({ tournamentId, matchId, values: { playerAPoints, playerBPoints } });
+    await mutate({ tournamentId, matchId, values: { playerAPoints, playerBPoints } });
     setIsForm(false);
   };
 
@@ -160,6 +160,7 @@ export function MatchTableBlock({ bracketsType, match }: MatchTableBlockPropsTyp
             <button
               type="submit"
               className="flex-1 bg-red-600 hover:bg-red-500 disabled:opacity-40 text-white text-xs py-1.5 rounded flex items-center justify-center gap-1"
+              disabled={isPending}
             >
               <LuCheck className="w-3 h-3" />
               {t('save')}

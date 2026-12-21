@@ -79,13 +79,6 @@ export const tournamentService = {
     return response.data;
   },
 
-  async generateSingleEliminationBrackets(tournamentId: number) {
-    const response = await apiClient.post(
-      `tournaments/${tournamentId}/matches/create-single-elimination-brackets`,
-    );
-    return response.data;
-  },
-
   async changeNumberOfRequiredWinsInRound(
     tournamentId: number,
     data: UpdateNumberOfRequiredWinsInRoundRequestType,
