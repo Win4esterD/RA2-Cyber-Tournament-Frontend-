@@ -54,6 +54,7 @@ export function MatchTableBlock({ bracketsType, match }: MatchTableBlockPropsTyp
     register,
     handleSubmit,
     control,
+    reset,
     formState: { errors },
   } = useForm({
     values: { playerAPoints, playerBPoints, winsRequired },
@@ -165,7 +166,10 @@ export function MatchTableBlock({ bracketsType, match }: MatchTableBlockPropsTyp
             </button>
             <button
               type="button"
-              onClick={() => setIsForm(false)}
+              onClick={() => {
+                reset();
+                setIsForm(false);
+              }}
               className="px-2 bg-[#161d28] hover:bg-[#1e2733] text-slate-400 text-xs py-1.5 rounded"
             >
               <LuX className="w-3 h-3" />
