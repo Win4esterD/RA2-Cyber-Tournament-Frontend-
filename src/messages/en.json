@@ -200,7 +200,6 @@
     },
     "matchBlock": {
       "firstTo": "First to {count}",
-      "winsToWin": "Wins to win",
       "save": "Save"
     }
   }

@@ -200,7 +200,6 @@
     },
     "matchBlock": {
       "firstTo": "До {count}",
-      "winsToWin": "Побед для выигрыша",
       "save": "Сохранить"
     }
   }

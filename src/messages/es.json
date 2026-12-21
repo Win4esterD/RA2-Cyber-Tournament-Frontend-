@@ -200,7 +200,6 @@
     },
     "matchBlock": {
       "firstTo": "Al mejor de {count}",
-      "winsToWin": "Victorias para ganar",
       "save": "Guardar"
     }
   }
