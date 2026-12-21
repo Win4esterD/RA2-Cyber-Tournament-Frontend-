@@ -3,6 +3,7 @@ import { useTranslations } from 'next-intl';
 import type { TournamentMatch } from '@/modules/tournaments/types/TournamentTypes';
 import { MatchTableBlock } from '@/modules/tournaments/components/MatchTableBlock/MatchTableBlock';
 import { useChangeNumberOfRequiredWinsInRoundMutation } from '@/modules/tournaments/hooks/useChangeNumberOfRequiredWinsInRoundMutation';
+import { useTournamentsStore } from '@/modules/tournaments/TournamentsStore';
 
 type TournamentBracketsPropsType = {
   matches: TournamentMatch[];
@@ -23,6 +24,7 @@ export function TournamentBrackets({
 }: TournamentBracketsPropsType) {
   const t = useTranslations('tournaments.brackets');
   const { mutate } = useChangeNumberOfRequiredWinsInRoundMutation();
+  const isHost = useTournamentsStore((state) => state.isUserHost);
 
   const changeNumberOfRequiredWinsInRound = (
     requiredWins: number,
@@ -69,24 +71,30 @@ export function TournamentBrackets({
                   <span className="whitespace-nowrap text-[10px] uppercase tracking-widest text-slate-600">
                     {t('round', { number: roundNumber })}
                   </span>
-                  <select
-                    className="bg-[#161d28] border border-[#1e2733] rounded px-1.5 py-0.5 text-[10px] text-slate-300 outline-none focus:border-red-600/50"
-                    title={t('winsRequiredTitle')}
-                    defaultValue={winsRequired}
-                    onChange={(e) => {
-                      const requiredWins = parseInt(e.currentTarget.value);
-                      changeNumberOfRequiredWinsInRound(
-                        requiredWins,
-                        parseInt(roundNumber),
-                      );
-                    }}
-                  >
-                    {[1, 2, 3, 4, 5].map((count) => (
-                      <option key={count} value={count}>
-                        {t('firstToOption', { count })}
-                      </option>
-                    ))}
-                  </select>
+                  {isHost ? (
+                    <select
+                      className="bg-[#161d28] border border-[#1e2733] rounded px-1.5 py-0.5 text-[10px] text-slate-300 outline-none focus:border-red-600/50"
+                      title={t('winsRequiredTitle')}
+                      defaultValue={winsRequired}
+                      onChange={(e) => {
+                        const requiredWins = parseInt(e.currentTarget.value);
+                        changeNumberOfRequiredWinsInRound(
+                          requiredWins,
+                          parseInt(roundNumber),
+                        );
+                      }}
+                    >
+                      {[1, 2, 3, 4, 5].map((count) => (
+                        <option key={count} value={count}>
+                          {t('firstToOption', { count })}
+                        </option>
+                      ))}
+                    </select>
+                  ) : (
+                    <span className="bg-[#161d28] border border-[#1e2733] rounded px-1.5 py-0.5 text-[10px] text-slate-300 outline-none focus:border-red-600/50">
+                      {t('firstToOption', { count: winsRequired })}
+                    </span>
+                  )}
                 </div>
                 <div className="flex flex-1 flex-col justify-around">
                   {isLastRound
