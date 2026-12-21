@@ -149,6 +149,13 @@
       "completed": "Completed"
     }
   },
+  "mainPageBanner": {
+    "brand": "Command & Conquer · Red Alert 2",
+    "heading1": "Tournament arena",
+    "heading2": "for commanders",
+    "subtitle": "Create tournaments, battle in Single and Double Elimination brackets, track your stats and climb the leaderboard.",
+    "buttonText": "Create tournament"
+  },
   "tournaments": {
     "createPage": {
       "title": "New Tournament",

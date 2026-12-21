@@ -149,6 +149,13 @@
       "completed": "Завершены"
     }
   },
+  "mainPageBanner": {
+    "brand": "Command & Conquer · Red Alert 2",
+    "heading1": "Арена турниров",
+    "heading2": "для командиров",
+    "subtitle": "Создавайте турниры, сражайтесь в турнирах Single Elimination и Double Elimination, отслеживайте свои показатели и взбирайтесь в топ таблицы лидеров.",
+    "buttonText": "Создать турнир"
+  },
   "tournaments": {
     "createPage": {
       "title": "Новый турнир",
