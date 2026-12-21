@@ -53,6 +53,7 @@ export function TournamentPageUI({ tournamentId, locale }: TournamentPageUIProps
 
   useEffect(() => {
     setIsUserHost(isHost);
+    return () => setIsUserHost(false);
   }, [isHost, setIsUserHost]);
 
   if (error) {
