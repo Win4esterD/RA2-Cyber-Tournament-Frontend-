@@ -17,6 +17,9 @@ import { useAuthQuery } from '@/modules/auth';
 import ReactModal from 'react-modal';
 import { EditTournamentForm } from '@/modules/tournaments/components/EditTournamentForm/EditTournamentForm';
 import { useState } from 'react';
+import { useCreateSingleEliminationBracketsMutation } from '@/modules/tournaments/hooks/useCreateSingleEliminationBracketsMutation';
+import { useTournamentsStore } from '@/modules/tournaments/TournamentsStore';
+import { useEffect } from 'react';
 
 type TournamentPageUIPropsType = {
   tournamentId: number;
@@ -27,6 +30,12 @@ export function TournamentPageUI({ tournamentId, locale }: TournamentPageUIProps
   const t = useTranslations('tournaments.page');
   const { data: tournament, error } = useTournamentQuery(tournamentId);
   const [isOpened, setIsOpened] = useState(false);
+  const { mutate, isPending } = useCreateSingleEliminationBracketsMutation();
+  const setIsUserHost = useTournamentsStore((state) => state.setIsUserHost);
+
+  const generateSingleEliminationBrackets = () => {
+    mutate({ tournamentId });
+  };
 
   const openEditTournamentModal = () => {
     setIsOpened(true);
@@ -40,7 +49,12 @@ export function TournamentPageUI({ tournamentId, locale }: TournamentPageUIProps
   const { data: userData } = useAuthQuery();
   const userId = userData?.user.id;
   const hostId = tournament?.userId;
-  const isHost = userId === hostId;
+  const isHost = Boolean(userId) && userId === hostId;
+
+  useEffect(() => {
+    setIsUserHost(isHost);
+    return () => setIsUserHost(false);
+  }, [isHost, setIsUserHost]);
 
   if (error) {
     return <div>{t('notFound')}</div>;
@@ -116,7 +130,7 @@ export function TournamentPageUI({ tournamentId, locale }: TournamentPageUIProps
               </span>
             </div>
           </div>
-          <div className="flex gap-2 shrink-0">
+          <div className="flex gap-2 shrink-0 flex-wrap">
             {isHost && (
               <button
                 onClick={openEditTournamentModal}
@@ -126,14 +140,22 @@ export function TournamentPageUI({ tournamentId, locale }: TournamentPageUIProps
                 {t('edit')}
               </button>
             )}
-            <button className="bg-green-600 hover:bg-green-500 hover:cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed text-white px-5 py-2.5 rounded-lg text-sm font-medium flex items-center gap-2">
-              <LuUserPlus className="w-4 h-4" />
-              {t('join')}
-            </button>
-            <button className="bg-red-600 hover:bg-red-500 hover:cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed text-white px-5 py-2.5 rounded-lg text-sm font-medium flex items-center gap-2">
-              <LuPlay className="w-4 h-4" />
-              {t('generateBrackets')}
-            </button>
+            {!tournament?.bracketsWereCreated && (
+              <button className="bg-green-600 hover:bg-green-500 hover:cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed text-white px-5 py-2.5 rounded-lg text-sm font-medium flex items-center gap-2">
+                <LuUserPlus className="w-4 h-4" />
+                {t('join')}
+              </button>
+            )}
+            {!tournament?.bracketsWereCreated && isHost && (
+              <button
+                onClick={generateSingleEliminationBrackets}
+                disabled={isPending}
+                className="bg-red-600 hover:bg-red-500 hover:cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed text-white px-5 py-2.5 rounded-lg text-sm font-medium flex items-center gap-2"
+              >
+                <LuPlay className="w-4 h-4" />
+                {t('generateBrackets')}
+              </button>
+            )}
           </div>
         </div>
       </div>
