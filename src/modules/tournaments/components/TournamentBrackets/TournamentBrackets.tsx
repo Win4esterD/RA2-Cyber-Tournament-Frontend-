@@ -1,18 +1,16 @@
-import type { ReactElement } from 'react';
+import { useMemo } from 'react';
 import { useTranslations } from 'next-intl';
 import type { TournamentMatch } from '@/modules/tournaments/types/TournamentTypes';
 import { MatchTableBlock } from '@/modules/tournaments/components/MatchTableBlock/MatchTableBlock';
 import { useChangeNumberOfRequiredWinsInRoundMutation } from '@/modules/tournaments/hooks/useChangeNumberOfRequiredWinsInRoundMutation';
-import { useTournamentsStore } from '@/modules/tournaments/TournamentsStore';
 
 type TournamentBracketsPropsType = {
   matches: TournamentMatch[];
   tournamentId: number;
 };
 
-// Используем ReactElement[] для массива готовых JSX-компонентов
 type RoundDataType = {
-  matches: ReactElement[];
+  matches: TournamentMatch[];
   winsRequired: number;
 };
 
@@ -24,7 +22,6 @@ export function TournamentBrackets({
 }: TournamentBracketsPropsType) {
   const t = useTranslations('tournaments.brackets');
   const { mutate } = useChangeNumberOfRequiredWinsInRoundMutation();
-  const isHost = useTournamentsStore((state) => state.isUserHost);
 
   const changeNumberOfRequiredWinsInRound = (
     requiredWins: number,
@@ -33,7 +30,7 @@ export function TournamentBrackets({
     mutate({ tournamentId, requiredWins, roundNumber });
   };
 
-  const tableRendered = () => {
+  const roundEntries = useMemo(() => {
     const tableObj: TableObjType = {};
 
     matches.forEach((match) => {
@@ -44,26 +41,22 @@ export function TournamentBrackets({
         };
       }
 
-      tableObj[match.roundNumber].matches.push(
-        <MatchTableBlock key={match.id} bracketsType={'WB'} match={match} />,
-      );
+      tableObj[match.roundNumber].matches.push(match);
     });
 
-    return tableObj;
-  };
-
-  const roundEntries = Object.entries(tableRendered());
+    return Object.entries(tableObj);
+  }, [matches]);
 
   return (
     <div className="overflow-x-auto pb-2">
       <div className="flex items-stretch gap-6">
         {roundEntries.map(
-          ([roundNumber, { matches: matchComponents, winsRequired }], roundIdx) => {
+          ([roundNumber, { matches: roundMatches, winsRequired }], roundIdx) => {
             const isLastRound = roundIdx === roundEntries.length - 1;
-            const matchPairs: ReactElement[][] = [];
+            const matchPairs: TournamentMatch[][] = [];
 
-            for (let i = 0; i < matchComponents.length; i += 2) {
-              matchPairs.push(matchComponents.slice(i, i + 2));
+            for (let i = 0; i < roundMatches.length; i += 2) {
+              matchPairs.push(roundMatches.slice(i, i + 2));
             }
             return (
               <div key={roundNumber} className="flex w-56 shrink-0 flex-col">
@@ -71,55 +64,57 @@ export function TournamentBrackets({
                   <span className="whitespace-nowrap text-[10px] uppercase tracking-widest text-slate-600">
                     {t('round', { number: roundNumber })}
                   </span>
-                  {isHost ? (
-                    <select
-                      className="bg-[#161d28] border border-[#1e2733] rounded px-1.5 py-0.5 text-[10px] text-slate-300 outline-none focus:border-red-600/50"
-                      title={t('winsRequiredTitle')}
-                      defaultValue={winsRequired}
-                      onChange={(e) => {
-                        const requiredWins = parseInt(e.currentTarget.value);
-                        changeNumberOfRequiredWinsInRound(
-                          requiredWins,
-                          parseInt(roundNumber),
-                        );
-                      }}
-                    >
-                      {[1, 2, 3, 4, 5].map((count) => (
-                        <option key={count} value={count}>
-                          {t('firstToOption', { count })}
-                        </option>
-                      ))}
-                    </select>
-                  ) : (
-                    <span className="bg-[#161d28] border border-[#1e2733] rounded px-1.5 py-0.5 text-[10px] text-slate-300 outline-none focus:border-red-600/50">
-                      {t('firstToOption', { count: winsRequired })}
-                    </span>
-                  )}
+                  <select
+                    className="bg-[#161d28] border border-[#1e2733] rounded px-1.5 py-0.5 text-[10px] text-slate-300 outline-none focus:border-red-600/50"
+                    title={t('winsRequiredTitle')}
+                    defaultValue={winsRequired}
+                    onChange={(e) => {
+                      const requiredWins = parseInt(e.currentTarget.value);
+                      changeNumberOfRequiredWinsInRound(
+                        requiredWins,
+                        parseInt(roundNumber),
+                      );
+                    }}
+                  >
+                    {[1, 2, 3, 4, 5].map((count) => (
+                      <option key={count} value={count}>
+                        {t('firstToOption', { count })}
+                      </option>
+                    ))}
+                  </select>
                 </div>
                 <div className="flex flex-1 flex-col justify-around">
                   {isLastRound
-                    ? matchComponents.map((match, idx) => (
-                        <div key={idx} className="flex flex-1 items-center py-1.5">
-                          <div className="w-full">{match}</div>
+                    ? roundMatches.map((match) => (
+                        <div key={match.id} className="flex flex-1 items-center py-1.5">
+                          <div className="w-full">
+                            <MatchTableBlock bracketsType="WB" match={match} />
+                          </div>
                         </div>
                       ))
-                    : matchPairs.map((pair, pairIdx) => (
-                        <div key={pairIdx} className="relative flex flex-1 flex-col">
+                    : matchPairs.map((pair) => (
+                        <div key={pair[0].id} className="relative flex flex-1 flex-col">
                           {pair.length === 2 ? (
                             <>
                               <div className="relative flex flex-1 items-center py-1.5">
-                                <div className="w-full">{pair[0]}</div>
+                                <div className="w-full">
+                                  <MatchTableBlock bracketsType="WB" match={pair[0]} />
+                                </div>
                                 <div className="pointer-events-none absolute -right-3 top-1/2 bottom-0 w-3 border-t border-r border-red-900/60" />
                               </div>
                               <div className="relative flex flex-1 items-center py-1.5">
-                                <div className="w-full">{pair[1]}</div>
+                                <div className="w-full">
+                                  <MatchTableBlock bracketsType="WB" match={pair[1]} />
+                                </div>
                                 <div className="pointer-events-none absolute -right-3 top-0 bottom-1/2 w-3 border-b border-r border-red-900/60" />
                               </div>
                               <div className="pointer-events-none absolute -right-6 top-1/2 w-3 border-t border-red-900/60" />
                             </>
                           ) : (
                             <div className="relative flex flex-1 items-center py-1.5">
-                              <div className="w-full">{pair[0]}</div>
+                              <div className="w-full">
+                                <MatchTableBlock bracketsType="WB" match={pair[0]} />
+                              </div>
                               <div className="pointer-events-none absolute -right-6 top-1/2 w-6 border-t border-red-900/60" />
                             </div>
                           )}
