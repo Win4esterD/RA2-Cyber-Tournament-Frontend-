@@ -72,7 +72,13 @@ export function MatchTableBlock({ bracketsType, match }: MatchTableBlockPropsTyp
     const { playerAPoints, playerBPoints } = data;
     mutate(
       { tournamentId, matchId, values: { playerAPoints, playerBPoints } },
-      { onSuccess: () => setIsForm(false), onError: () => setIsForm(false) },
+      {
+        onSuccess: () => setIsForm(false),
+        onError: () => {
+          reset();
+          setIsForm(false);
+        },
+      },
     );
   };
 
