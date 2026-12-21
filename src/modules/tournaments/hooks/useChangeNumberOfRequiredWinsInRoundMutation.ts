@@ -10,7 +10,7 @@ type ChangeNumberOfRequiredWinsData = {
   requiredWins: number;
 };
 
-export function useChangeNumberOfRequiredWinsInRoundMutation() {
+export function useChangeNumberOfRequiredWinsInRoundMutation(tournamentId: number) {
   const setError = useErrorStore((state) => state.setError);
   const queryClient = useQueryClient();
 
@@ -28,7 +28,11 @@ export function useChangeNumberOfRequiredWinsInRoundMutation() {
     },
     async onSuccess() {
       queryClient.invalidateQueries({
-        queryKey: [tournamentQueryKeys.matches, tournamentQueryKeys.tournament],
+        queryKey: [
+          tournamentQueryKeys.matches,
+          tournamentQueryKeys.tournament,
+          tournamentId,
+        ],
       });
     },
   });

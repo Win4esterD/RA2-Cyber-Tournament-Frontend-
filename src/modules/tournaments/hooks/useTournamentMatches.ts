@@ -6,7 +6,7 @@ const { tournament, matches } = tournamentQueryKeys;
 
 export function useTournamentMatches(tournamentId: number, bracketsWereCreated: boolean) {
   const query = useQuery({
-    queryKey: [matches, tournament],
+    queryKey: [matches, tournament, tournamentId],
     queryFn: async () => {
       const response = await tournamentService.getTournamentMatches(tournamentId);
       return response;

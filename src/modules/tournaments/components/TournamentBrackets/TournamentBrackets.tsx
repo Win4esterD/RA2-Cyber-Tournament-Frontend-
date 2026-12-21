@@ -21,7 +21,7 @@ export function TournamentBrackets({
   tournamentId,
 }: TournamentBracketsPropsType) {
   const t = useTranslations('tournaments.brackets');
-  const { mutate } = useChangeNumberOfRequiredWinsInRoundMutation();
+  const { mutate } = useChangeNumberOfRequiredWinsInRoundMutation(tournamentId);
 
   const changeNumberOfRequiredWinsInRound = (
     requiredWins: number,
