@@ -68,10 +68,12 @@ export function MatchTableBlock({ bracketsType, match }: MatchTableBlockPropsTyp
 
   const { mutate, isPending } = useUpdatePlayerPointsMutation();
 
-  const onSubmit = async (data: SubmitPlayerPointsFormValues) => {
+  const onSubmit = (data: SubmitPlayerPointsFormValues) => {
     const { playerAPoints, playerBPoints } = data;
-    await mutate({ tournamentId, matchId, values: { playerAPoints, playerBPoints } });
-    setIsForm(false);
+    mutate(
+      { tournamentId, matchId, values: { playerAPoints, playerBPoints } },
+      { onSuccess: () => setIsForm(false), onError: () => setIsForm(false) },
+    );
   };
 
   return (
