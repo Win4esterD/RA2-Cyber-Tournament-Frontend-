@@ -30,7 +30,7 @@ export function TournamentPageUI({ tournamentId, locale }: TournamentPageUIProps
   const t = useTranslations('tournaments.page');
   const { data: tournament, error } = useTournamentQuery(tournamentId);
   const [isOpened, setIsOpened] = useState(false);
-  const { mutate } = useCreateSingleEliminationBracketsMutation();
+  const { mutate, isPending } = useCreateSingleEliminationBracketsMutation();
   const setIsUserHost = useTournamentsStore((state) => state.setIsUserHost);
 
   const generateSingleEliminationBrackets = () => {
@@ -148,6 +148,7 @@ export function TournamentPageUI({ tournamentId, locale }: TournamentPageUIProps
             {!tournament?.bracketsWereCreated && isHost && (
               <button
                 onClick={generateSingleEliminationBrackets}
+                disabled={isPending}
                 className="bg-red-600 hover:bg-red-500 hover:cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed text-white px-5 py-2.5 rounded-lg text-sm font-medium flex items-center gap-2"
               >
                 <LuPlay className="w-4 h-4" />
