@@ -3,8 +3,7 @@ import { Input } from '@/modules/shared/ui/Input/Input';
 import { useForm, useWatch } from 'react-hook-form';
 import { LuSearch } from 'react-icons/lu';
 import { useTranslations } from 'next-intl';
-
-type TournamentStatusFilter = 'all' | 'registration' | 'ongoing' | 'completed';
+import type { TournamentStatusFilterType } from '@/modules/tournament-listing/types/tournamentsListingTypes';
 
 const activeButtonStyle =
   'px-4 py-2.5 rounded-lg text-sm font-medium transition-colors bg-red-600 text-white';
@@ -23,11 +22,11 @@ export function TournamentFilter() {
 
   const tournamentStatus = useWatch({ control, name: 'tournamentStatus' });
 
-  const setTournamentStatusFilter = (status: TournamentStatusFilter) => {
+  const setTournamentStatusFilter = (status: TournamentStatusFilterType) => {
     setValues({ tournamentStatus: status });
   };
 
-  const setActiveButtonStyles = (buttonName: TournamentStatusFilter) => {
+  const setActiveButtonStyles = (buttonName: TournamentStatusFilterType) => {
     return buttonName === tournamentStatus ? activeButtonStyle : inactiveButtonStyle;
   };
 
