@@ -11,6 +11,7 @@ import {
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useEffect } from 'react';
 import type { TournamentListingSearchParamsType } from '@/modules/tournament-listing/types/tournamentsListingTypes';
+import { useDebouncedValue } from '@/global hooks/useDebouncedValue';
 
 const activeButtonStyle =
   'px-4 py-2.5 rounded-lg text-sm font-medium transition-colors bg-red-600 text-white';
@@ -40,6 +41,7 @@ export function TournamentFilter({
 
   const tournamentStatus = useWatch({ control, name: 'tournamentStatus' });
   const tournamentName = useWatch({ control, name: 'tournamentName' });
+  const debouncedTournamentNameQuery = useDebouncedValue(tournamentName);
 
   const setTournamentStatusFilter = (status: TournamentStatusFilterType) => {
     setValues({ tournamentStatus: status });
@@ -50,8 +52,8 @@ export function TournamentFilter({
   };
 
   useEffect(() => {
-    searchParamsGetter({ query: tournamentName, status: tournamentStatus });
-  }, [tournamentStatus, tournamentName, searchParamsGetter]);
+    searchParamsGetter({ query: debouncedTournamentNameQuery, status: tournamentStatus });
+  }, [tournamentStatus, debouncedTournamentNameQuery, searchParamsGetter]);
 
   return (
     <div className="flex flex-col sm:flex-row gap-4 mb-6">
