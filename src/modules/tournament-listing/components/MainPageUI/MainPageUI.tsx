@@ -5,6 +5,8 @@ import { TournamentGrid } from '@/modules/tournament-listing/components/Tourname
 import { useTournamentsList } from '@/modules/tournament-listing/hooks/useTournamentsList';
 import { useState } from 'react';
 import type { TournamentListingSearchParamsType } from '@/modules/tournament-listing/types/tournamentsListingTypes';
+import { useErrorStore } from '@/modules/shared/stores/ErrorStore';
+import { useEffect } from 'react';
 
 export function MainPageUI() {
   const [searchParams, setSearchParams] = useState<TournamentListingSearchParamsType>({
@@ -12,8 +14,16 @@ export function MainPageUI() {
     query: '',
   });
 
-  const { data } = useTournamentsList(searchParams);
+  const setError = useErrorStore((state) => state.setError);
+
+  const { data, error } = useTournamentsList(searchParams);
   const tournaments = data?.tournaments;
+
+  useEffect(() => {
+    if (error) {
+      setError(error);
+    }
+  }, [error, setError]);
 
   return (
     <div>
