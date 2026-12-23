@@ -29,8 +29,8 @@ export type TournamentType = {
   status: TournamentStatusTypeEnum;
   bracketsFormat: BracketTypeEnum;
   streamUrl: null | string;
-  createdAt: Date;
-  updatedAt: Date;
+  createdAt: string;
+  updatedAt: string;
   userId: number;
   bracketsWereCreated: boolean;
   rules: null | string;
