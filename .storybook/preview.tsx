@@ -5,6 +5,9 @@ import enMessages from '../src/messages/en.json';
 import ruMessages from '../src/messages/ru.json';
 import esMessages from '../src/messages/es.json';
 import '../src/app/globals.css';
+import { LocaleTypeEnum } from '../src/i18n/types/LocaleTypeEnum';
+
+const { EN, RU, ES } = LocaleTypeEnum;
 
 const queryClient = new QueryClient();
 
@@ -17,20 +20,24 @@ const preview: Preview = {
       toolbar: {
         icon: 'globe',
         items: [
-          { value: 'en', title: 'English' },
-          { value: 'ru', title: 'Русский' },
-          { value: 'es', title: 'Español' },
+          { value: EN, title: 'English' },
+          { value: RU, title: 'Русский' },
+          { value: ES, title: 'Español' },
         ],
         dynamicTitle: true,
       },
     },
   },
   initialGlobals: {
-    locale: 'en',
+    locale: EN,
   },
   parameters: {
     nextjs: {
       appDirectory: true,
+      navigation: {
+        pathname: '/en',
+        segments: [['locale', 'en']],
+      },
     },
     backgrounds: {
       options: {

@@ -8,13 +8,16 @@ type TournamentGridPropsType = {
 };
 
 export function TournamentGrid({ tournaments }: TournamentGridPropsType) {
-  const params = useParams();
-  console.log(params)
+  const { locale } = useParams();
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
       {tournaments.map((tournament) => (
-        <TournamentCard key={tournament.id} tournament={tournament} locale={'en'} />
+        <TournamentCard
+          key={tournament.id}
+          tournament={tournament}
+          locale={locale as LocaleTypeEnum}
+        />
       ))}
     </div>
   );
