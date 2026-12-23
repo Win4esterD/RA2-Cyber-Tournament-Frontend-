@@ -218,5 +218,13 @@
       "firstTo": "До {count}",
       "save": "Сохранить"
     }
+  },
+  "tournamentCard": {
+    "status": {
+      "COMPLETED": "Завершён",
+      "ONGOING": "Идёт",
+      "REGISTRATION": "Регистрация"
+    },
+    "players": "{count, plural, one {# игрок} few {# игрока} many {# игроков} other {# игроков}}"
   }
 }

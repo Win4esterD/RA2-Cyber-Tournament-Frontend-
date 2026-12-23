@@ -218,5 +218,13 @@
       "firstTo": "Al mejor de {count}",
       "save": "Guardar"
     }
+  },
+  "tournamentCard": {
+    "status": {
+      "COMPLETED": "Completado",
+      "ONGOING": "En progreso",
+      "REGISTRATION": "Registro"
+    },
+    "players": "{count, plural, one {# jugador} other {# jugadores}}"
   }
 }

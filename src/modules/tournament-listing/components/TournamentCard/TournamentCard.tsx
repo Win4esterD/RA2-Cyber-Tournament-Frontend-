@@ -1,8 +1,11 @@
+'use client';
+
 import type { TournamentType } from '@/modules/tournaments';
 import { Link } from '@/i18n/navigation';
 import { LuCalendar, LuUser, LuUsers } from 'react-icons/lu';
 import { TournamentStatusTypeEnum } from '@/modules/tournaments/types/TournamentTypes';
 import type { LocaleTypeEnum } from '@/i18n/types/LocaleTypeEnum';
+import { useTranslations } from 'next-intl';
 
 const stylesOfBadge = {
   COMPLETED:
@@ -19,6 +22,7 @@ type TournamentCardProps = {
 };
 
 export function TournamentCard({ tournament, locale }: TournamentCardProps) {
+  const t = useTranslations('tournamentCard');
   const {
     id,
     bracketsFormat,
@@ -53,9 +57,11 @@ export function TournamentCard({ tournament, locale }: TournamentCardProps) {
       className="group bg-[#0d1219] border border-[#1e2733] rounded-xl p-5 hover:border-red-600/40 transition-all hover:shadow-[0_0_20px_-4px_rgba(220,38,38,0.2)]"
     >
       <div className="flex items-start justify-between mb-4">
-        <span className={tournamentStatus && stylesOfBadge[tournamentStatus]}>
-          {tournamentStatus}
-        </span>
+        {tournamentStatus && (
+          <span className={stylesOfBadge[tournamentStatus]}>
+            {t(`status.${tournamentStatus}`)}
+          </span>
+        )}
         <span className="text-[10px] px-2 py-1 rounded bg-[#161d28] text-slate-400 font-medium">
           {bracketsFormat}
         </span>
@@ -67,7 +73,6 @@ export function TournamentCard({ tournament, locale }: TournamentCardProps) {
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-500 pt-4 border-t border-[#1e2733]">
         <span className="flex items-center gap-1.5">
           <LuCalendar className="w-3.5 h-3.5" />
-          {/* {startDate} */}
           {new Date(startDate).toLocaleDateString(locale, {
             day: 'numeric',
             month: 'long',
@@ -80,7 +85,7 @@ export function TournamentCard({ tournament, locale }: TournamentCardProps) {
         </span>
         <span className="flex items-center gap-1.5">
           <LuUsers className="w-3.5 h-3.5" />
-          {numberOfParticipants} players
+          {t('players', { count: numberOfParticipants })}
         </span>
       </div>
     </Link>

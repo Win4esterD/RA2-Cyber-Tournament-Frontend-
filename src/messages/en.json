@@ -218,5 +218,13 @@
       "firstTo": "First to {count}",
       "save": "Save"
     }
+  },
+  "tournamentCard": {
+    "status": {
+      "COMPLETED": "Completed",
+      "ONGOING": "Ongoing",
+      "REGISTRATION": "Registration"
+    },
+    "players": "{count, plural, one {# player} other {# players}}"
   }
 }
