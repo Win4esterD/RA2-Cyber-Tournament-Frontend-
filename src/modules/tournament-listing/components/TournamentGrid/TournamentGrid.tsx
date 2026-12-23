@@ -1,3 +1,4 @@
+'use client';
 import type { TournamentType } from '@/modules/tournaments';
 import { TournamentCard } from '@/modules/tournament-listing/components/TournamentCard/TournamentCard';
 import { useParams } from 'next/navigation';
