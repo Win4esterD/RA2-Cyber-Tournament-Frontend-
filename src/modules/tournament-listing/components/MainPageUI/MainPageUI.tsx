@@ -8,7 +8,6 @@ import type { TournamentListingSearchParamsType } from '@/modules/tournament-lis
 import { useErrorStore } from '@/modules/shared/stores/ErrorStore';
 import { TournamentListPagination } from '@/modules/tournament-listing/components/TournamentListPagination/TournamentListPagination';
 import { Loader } from '@/modules/shared/ui/Loader/Loader';
-import { EmptyStateForTournamentListing } from '@/modules/tournament-listing/components/EmptyStateForTournamentListing/EmptyStateForTournamentListing';
 
 export function MainPageUI() {
   const [searchParams, setSearchParams] = useState<TournamentListingSearchParamsType>({
@@ -57,7 +56,6 @@ export function MainPageUI() {
           <Loader className="w-4 h-4" />
         </div>
       )}
-      {tournaments && tournaments.length === 0 && <EmptyStateForTournamentListing />}
     </div>
   );
 }
