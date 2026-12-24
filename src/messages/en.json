@@ -140,6 +140,22 @@
     "FIVE_STAR_GENERAL": "Five-Star General",
     "COMMANDER_IN_CHIEF": "Commander-in-Chief"
   },
+  "filter": {
+    "searchPlaceholder": "Search tournaments...",
+    "tournamentStatus": {
+      "all": "All",
+      "registration": "Registration",
+      "ongoing": "Ongoing",
+      "completed": "Completed"
+    }
+  },
+  "mainPageBanner": {
+    "brand": "Command & Conquer · Red Alert 2",
+    "heading1": "Tournament arena",
+    "heading2": "for commanders",
+    "subtitle": "Create tournaments, battle in Single and Double Elimination brackets, track your stats and climb the leaderboard.",
+    "buttonText": "Create tournament"
+  },
   "tournaments": {
     "createPage": {
       "title": "New Tournament",
@@ -201,6 +217,21 @@
     "matchBlock": {
       "firstTo": "First to {count}",
       "save": "Save"
+    }
+  },
+  "tournamentCard": {
+    "status": {
+      "COMPLETED": "Completed",
+      "ONGOING": "Ongoing",
+      "REGISTRATION": "Registration"
+    },
+    "players": "{count, plural, one {# player} other {# players}}"
+  },
+  "tournamentListing": {
+    "emptyState": "No tournaments found",
+    "pagination": {
+      "previous": "< Prev",
+      "next": "Next >"
     }
   }
 }

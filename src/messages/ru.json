@@ -140,6 +140,22 @@
     "FIVE_STAR_GENERAL": "Генерал пяти звёзд",
     "COMMANDER_IN_CHIEF": "Верховный главнокомандующий"
   },
+  "filter": {
+    "searchPlaceholder": "Поиск турниров...",
+    "tournamentStatus": {
+      "all": "Все",
+      "registration": "Регистрация",
+      "ongoing": "Продолжаются",
+      "completed": "Завершены"
+    }
+  },
+  "mainPageBanner": {
+    "brand": "Command & Conquer · Red Alert 2",
+    "heading1": "Арена турниров",
+    "heading2": "для командиров",
+    "subtitle": "Создавайте турниры, сражайтесь в турнирах Single Elimination и Double Elimination, отслеживайте свои показатели и взбирайтесь в топ таблицы лидеров.",
+    "buttonText": "Создать турнир"
+  },
   "tournaments": {
     "createPage": {
       "title": "Новый турнир",
@@ -201,6 +217,21 @@
     "matchBlock": {
       "firstTo": "До {count}",
       "save": "Сохранить"
+    }
+  },
+  "tournamentCard": {
+    "status": {
+      "COMPLETED": "Завершён",
+      "ONGOING": "Идёт",
+      "REGISTRATION": "Регистрация"
+    },
+    "players": "{count, plural, one {# игрок} few {# игрока} many {# игроков} other {# игроков}}"
+  },
+  "tournamentListing": {
+    "emptyState": "Турниры не найдены",
+    "pagination": {
+      "previous": "< Пред.",
+      "next": "След. >"
     }
   }
 }
