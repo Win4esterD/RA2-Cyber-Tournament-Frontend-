@@ -7,14 +7,20 @@ import { EmptyStateForTournamentListing } from '@/modules/tournament-listing/com
 
 type TournamentGridPropsType = {
   tournaments: TournamentType[];
+  isPlaceholderData?: boolean;
 };
 
-export function TournamentGrid({ tournaments }: TournamentGridPropsType) {
+export function TournamentGrid({
+  tournaments,
+  isPlaceholderData = false,
+}: TournamentGridPropsType) {
   const { locale } = useParams();
 
   if (tournaments.length > 0) {
     return (
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div
+        className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 ${isPlaceholderData ? 'opacity-60' : ''}`}
+      >
         {tournaments.map((tournament) => (
           <TournamentCard
             key={tournament.id}

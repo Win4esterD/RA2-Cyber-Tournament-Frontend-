@@ -19,7 +19,10 @@ export function MainPageUI() {
 
   const setError = useErrorStore((state) => state.setError);
 
-  const { data, error, isPending } = useTournamentsList(searchParams, page);
+  const { data, error, isPending, isPlaceholderData } = useTournamentsList(
+    searchParams,
+    page,
+  );
   const totalPages = data?.totalPages;
 
   const tournaments = data?.tournaments;
@@ -47,7 +50,9 @@ export function MainPageUI() {
           resetPagination={resetPagination}
         />
       )}
-      {tournaments && <TournamentGrid tournaments={tournaments} />}
+      {tournaments && (
+        <TournamentGrid tournaments={tournaments} isPlaceholderData={isPlaceholderData} />
+      )}
       {typeof totalPages === 'number' && totalPages > 1 && (
         <TournamentListPagination page={page} setPage={setPage} totalPages={totalPages} />
       )}
