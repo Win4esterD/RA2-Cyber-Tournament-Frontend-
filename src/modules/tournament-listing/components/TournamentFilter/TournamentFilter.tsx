@@ -9,7 +9,7 @@ import {
   type TournamentsListSchemaType,
 } from '@/modules/tournament-listing/schemas/useTournamentsListSchema';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useEffect } from 'react';
+import { useEffect, memo } from 'react';
 import type { TournamentListingSearchParamsType } from '@/modules/tournament-listing/types/tournamentsListingTypes';
 import { useDebouncedValue } from '@/global hooks/useDebouncedValue';
 
@@ -25,7 +25,7 @@ type TournamentFilterPropsType = {
   resetPagination: () => void;
 };
 
-export function TournamentFilter({
+export const TournamentFilter = memo(function TournamentFilter({
   searchParamsGetter,
   defaultValues,
   resetPagination,
@@ -100,4 +100,4 @@ export function TournamentFilter({
       </div>
     </div>
   );
-}
+});
