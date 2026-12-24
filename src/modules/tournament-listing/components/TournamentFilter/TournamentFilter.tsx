@@ -56,7 +56,12 @@ export function TournamentFilter({
   useEffect(() => {
     searchParamsGetter({ query: debouncedTournamentNameQuery, status: tournamentStatus });
     resetPagination();
-  }, [tournamentStatus, debouncedTournamentNameQuery, searchParamsGetter]);
+  }, [
+    tournamentStatus,
+    debouncedTournamentNameQuery,
+    searchParamsGetter,
+    resetPagination,
+  ]);
 
   return (
     <div className="flex flex-col sm:flex-row gap-4 mb-6">
