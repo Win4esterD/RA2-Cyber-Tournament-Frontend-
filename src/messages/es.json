@@ -226,5 +226,12 @@
       "REGISTRATION": "Registro"
     },
     "players": "{count, plural, one {# jugador} other {# jugadores}}"
+  },
+  "tournamentListing": {
+    "emptyState": "No se encontraron torneos",
+    "pagination": {
+      "previous": "< Ant.",
+      "next": "Sig. >"
+    }
   }
 }

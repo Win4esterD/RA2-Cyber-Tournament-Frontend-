@@ -1,4 +1,6 @@
+'use client';
 import ReactPaginate from 'react-paginate';
+import { useTranslations } from 'next-intl';
 
 type TournamentListPaginationPropsType = {
   page: number;
@@ -11,15 +13,17 @@ export function TournamentListPagination({
   setPage,
   totalPages,
 }: TournamentListPaginationPropsType) {
+  const t = useTranslations('tournamentListing.pagination');
+
   return (
     <ReactPaginate
       forcePage={page - 1}
       breakLabel="..."
-      nextLabel="Next >"
+      nextLabel={t('next')}
       onPageChange={({ selected }) => setPage(selected + 1)}
       pageRangeDisplayed={5}
       pageCount={totalPages}
-      previousLabel="< Prev"
+      previousLabel={t('previous')}
       renderOnZeroPageCount={null}
       className="flex flex-wrap items-center justify-center gap-2 mt-8"
       pageLinkClassName="flex items-center gap-1 px-3 py-2 rounded-lg text-sm bg-[#0d1219] border border-[#1e2733] text-slate-400 hover:text-slate-200 disabled:opacity-40 disabled:cursor-not-allowed transition-colors hover:cursor-pointer"

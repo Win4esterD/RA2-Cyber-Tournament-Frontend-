@@ -226,5 +226,12 @@
       "REGISTRATION": "Регистрация"
     },
     "players": "{count, plural, one {# игрок} few {# игрока} many {# игроков} other {# игроков}}"
+  },
+  "tournamentListing": {
+    "emptyState": "Турниры не найдены",
+    "pagination": {
+      "previous": "< Пред.",
+      "next": "След. >"
+    }
   }
 }

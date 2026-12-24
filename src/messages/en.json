@@ -226,5 +226,12 @@
       "REGISTRATION": "Registration"
     },
     "players": "{count, plural, one {# player} other {# players}}"
+  },
+  "tournamentListing": {
+    "emptyState": "No tournaments found",
+    "pagination": {
+      "previous": "< Prev",
+      "next": "Next >"
+    }
   }
 }
