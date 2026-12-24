@@ -4,7 +4,7 @@ import { authQueryKeys } from '@/modules/auth/consts';
 import type { ErrorResponseType } from '@/modules/shared/global_types/ErrorResponseType';
 
 export function useValidateResetPasswordTokenQuery(token: string | null) {
-  const query = useQuery<{ is_valid: boolean } | null | ErrorResponseType>({
+  const query = useQuery<{ is_valid: boolean } | null, ErrorResponseType>({
     queryKey: authQueryKeys.validateResetToken(token),
     queryFn: async () => {
       if (token) {
