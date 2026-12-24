@@ -44,7 +44,7 @@ export const mockTournaments = [
   },
   {
     id: 3,
-    title: 'CnCNet Winter Invitational 2026',
+    title: 'CnCNet Winter Invitational 2027',
     description: 'Closing the year with the best 1v1 players on the ladder.',
     startDate: '2026-12-10T16:00:00.000Z',
     status: FINISHED,

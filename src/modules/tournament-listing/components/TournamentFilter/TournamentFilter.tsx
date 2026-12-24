@@ -22,11 +22,13 @@ const inactiveButtonStyle =
 type TournamentFilterPropsType = {
   searchParamsGetter: (params: TournamentListingSearchParamsType) => void;
   defaultValues: TournamentListingSearchParamsType;
+  resetPagination: () => void;
 };
 
 export function TournamentFilter({
   searchParamsGetter,
   defaultValues,
+  resetPagination,
 }: TournamentFilterPropsType) {
   const tournamentListSchema = useTournamentsListSchema();
 
@@ -53,6 +55,7 @@ export function TournamentFilter({
 
   useEffect(() => {
     searchParamsGetter({ query: debouncedTournamentNameQuery, status: tournamentStatus });
+    resetPagination();
   }, [tournamentStatus, debouncedTournamentNameQuery, searchParamsGetter]);
 
   return (

@@ -5,6 +5,7 @@ export type TournamentStatusFilterType = 'all' | 'registration' | 'ongoing' | 'c
 export type TournamentListingSearchParamsType = {
   status?: TournamentStatusFilterType;
   query?: string;
+  page?: number;
 };
 
 export type TournamentListResponseType = {

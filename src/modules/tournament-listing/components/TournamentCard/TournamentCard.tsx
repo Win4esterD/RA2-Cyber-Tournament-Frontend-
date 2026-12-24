@@ -53,7 +53,7 @@ export function TournamentCard({ tournament, locale }: TournamentCardProps) {
 
   return (
     <Link
-      href={`/tournaments/${id}`}
+      href={`/tournament/${id}`}
       className="group bg-[#0d1219] border border-[#1e2733] rounded-xl p-5 hover:border-red-600/40 transition-all hover:shadow-[0_0_20px_-4px_rgba(220,38,38,0.2)]"
     >
       <div className="flex items-start justify-between mb-4">
