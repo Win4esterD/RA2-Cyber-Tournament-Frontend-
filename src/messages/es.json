@@ -232,6 +232,19 @@
     "pagination": {
       "previous": "< Ant.",
       "next": "Sig. >"
+    },
+    "tablePage": {
+      "eyebrow": "Todos los torneos",
+      "title": "Tabla de torneos",
+      "createTournament": "Crear torneo"
+    },
+    "table": {
+      "headers": {
+        "tournament": "Torneo",
+        "format": "Formato",
+        "status": "Estado",
+        "date": "Fecha"
+      }
     }
   }
 }
