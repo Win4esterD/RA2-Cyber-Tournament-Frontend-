@@ -4,7 +4,7 @@ import { TournamentFilter } from '@/modules/tournament-listing/components/Tourna
 import { TournamentGrid } from '@/modules/tournament-listing/components/TournamentGrid/TournamentGrid';
 import { TournamentListPagination } from '@/modules/tournament-listing/components/TournamentListPagination/TournamentListPagination';
 import { Loader } from '@/modules/shared/ui/Loader/Loader';
-import { useTournamentListingSearchParams } from '@/modules/tournament-listing/hooks/useTournamentListingSearchParams';
+import { useTournamentListing } from '@/modules/tournament-listing/hooks/useTournamentListing ';
 
 export function MainPageUI() {
   const {
@@ -17,7 +17,7 @@ export function MainPageUI() {
     resetPagination,
     totalPages,
     tournaments,
-  } = useTournamentListingSearchParams();
+  } = useTournamentListing();
 
   return (
     <div>

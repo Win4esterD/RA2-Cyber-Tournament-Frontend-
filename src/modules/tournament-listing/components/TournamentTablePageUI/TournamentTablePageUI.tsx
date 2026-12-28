@@ -3,7 +3,7 @@ import { useTranslations } from 'next-intl';
 import { LuTrophy } from 'react-icons/lu';
 import { useRouter } from '@/i18n/navigation';
 import { TournamentFilter } from '@/modules/tournament-listing/components/TournamentFilter/TournamentFilter';
-import { useTournamentListingSearchParams } from '@/modules/tournament-listing/hooks/useTournamentListingSearchParams';
+import { useTournamentListing } from '@/modules/tournament-listing/hooks/useTournamentListing ';
 import { TournamentListTable } from '@/modules/tournament-listing/components/TournamentListTable/TournamentListTable';
 import { Loader } from '@/modules/shared/ui/Loader/Loader';
 import { TournamentListPagination } from '@/modules/tournament-listing/components/TournamentListPagination/TournamentListPagination';
@@ -22,7 +22,7 @@ export function TournamentTablePageUI() {
     resetPagination,
     totalPages,
     tournaments,
-  } = useTournamentListingSearchParams();
+  } = useTournamentListing();
 
   return (
     <div>

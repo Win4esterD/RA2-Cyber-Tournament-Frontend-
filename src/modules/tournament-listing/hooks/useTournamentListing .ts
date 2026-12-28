@@ -3,7 +3,7 @@ import type { TournamentListingSearchParamsType } from '@/modules/tournament-lis
 import { useErrorStore } from '@/modules/shared/stores/ErrorStore';
 import { useTournamentsList } from '@/modules/tournament-listing/hooks/useTournamentsList';
 
-export function useTournamentListingSearchParams() {
+export function useTournamentListing() {
   const [searchParams, setSearchParams] = useState<TournamentListingSearchParamsType>({
     status: 'all',
     query: '',
