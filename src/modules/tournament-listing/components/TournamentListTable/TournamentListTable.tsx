@@ -6,13 +6,17 @@ import type { LocaleTypeEnum } from '@/i18n/types/LocaleTypeEnum';
 
 type TournamentListTablePropsType = {
   tournaments: TournamentType[];
+  isPlaceholderData: boolean;
 };
 
-export function TournamentListTable({ tournaments }: TournamentListTablePropsType) {
+export function TournamentListTable({
+  tournaments,
+  isPlaceholderData,
+}: TournamentListTablePropsType) {
   const { locale } = useParams();
   return (
     <div className="overflow-x-auto">
-      <table className="w-full">
+      <table className={`w-full ${isPlaceholderData ? 'opacity-60' : ''}`}>
         <thead>
           <tr className="border-b border-[#1e2733] bg-[#0a0e14]">
             <th className="px-4 py-3.5 text-left text-[11px] uppercase tracking-wider font-semibold text-slate-500">

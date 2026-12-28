@@ -4,6 +4,8 @@ import { useRouter } from '@/i18n/navigation';
 import { TournamentFilter } from '@/modules/tournament-listing/components/TournamentFilter/TournamentFilter';
 import { useTournamentListingSearchParams } from '@/modules/tournament-listing/hooks/useTournamentListingSearchParams';
 import { TournamentListTable } from '@/modules/tournament-listing/components/TournamentListTable/TournamentListTable';
+import { Loader } from '@/modules/shared/ui/Loader/Loader';
+import { TournamentListPagination } from '@/modules/tournament-listing/components/TournamentListPagination/TournamentListPagination';
 
 export function TournamentTablePageUI() {
   const { push } = useRouter();
@@ -47,7 +49,20 @@ export function TournamentTablePageUI() {
           resetPagination={resetPagination}
         />
       )}
-      {tournaments && <TournamentListTable tournaments={tournaments} />}
+      {tournaments && (
+        <TournamentListTable
+          tournaments={tournaments}
+          isPlaceholderData={isPlaceholderData}
+        />
+      )}
+      {typeof totalPages === 'number' && totalPages > 1 && (
+        <TournamentListPagination page={page} setPage={setPage} totalPages={totalPages} />
+      )}
+      {isPending && (
+        <div className="w-full flex justify-center">
+          <Loader className="w-4 h-4" />
+        </div>
+      )}
     </div>
   );
 }
