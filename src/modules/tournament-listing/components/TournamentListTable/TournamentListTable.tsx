@@ -5,6 +5,7 @@ import type { TournamentType } from '@/modules/tournaments';
 import { TournamentListTableRow } from '@/modules/tournament-listing/components/TournamentListTableRow/TournamentListTableRow';
 import { useParams } from 'next/navigation';
 import type { LocaleTypeEnum } from '@/i18n/types/LocaleTypeEnum';
+import { EmptyStateForTournamentListing } from '@/modules/tournament-listing/components/EmptyStateForTournamentListing/EmptyStateForTournamentListing';
 
 type TournamentListTablePropsType = {
   tournaments: TournamentType[];
@@ -17,6 +18,11 @@ export function TournamentListTable({
 }: TournamentListTablePropsType) {
   const t = useTranslations('tournamentListing.table.headers');
   const { locale } = useParams();
+
+  if (tournaments.length === 0) {
+    return <EmptyStateForTournamentListing />;
+  }
+
   return (
     <div className="overflow-x-auto">
       <table className={`w-full ${isPlaceholderData ? 'opacity-60' : ''}`}>
