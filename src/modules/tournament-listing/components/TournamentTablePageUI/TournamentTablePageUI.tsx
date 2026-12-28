@@ -34,7 +34,7 @@ export function TournamentTablePageUI() {
           <h1 className="text-2xl lg:text-3xl font-bold">{t('title')}</h1>
         </div>
         <button
-          onClick={() => push('create-tournament/')}
+          onClick={() => push('/create-tournament')}
           className="inline-flex items-center gap-2 bg-red-600 hover:bg-red-500 text-white px-5 py-2.5 rounded-lg font-medium transition-colors text-sm"
         >
           <LuTrophy className="w-4 h-4" />
