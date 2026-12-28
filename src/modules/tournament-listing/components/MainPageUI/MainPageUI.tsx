@@ -22,16 +22,14 @@ export function MainPageUI() {
   return (
     <div>
       <MainPageBanner />
-      {searchParams && (
-        <TournamentFilter
-          searchParamsGetter={setSearchParams}
-          defaultValues={{
-            query: searchParams.query,
-            status: searchParams.status,
-          }}
-          resetPagination={resetPagination}
-        />
-      )}
+      <TournamentFilter
+        searchParamsGetter={setSearchParams}
+        defaultValues={{
+          query: searchParams.query,
+          status: searchParams.status,
+        }}
+        resetPagination={resetPagination}
+      />
       {tournaments && (
         <TournamentGrid tournaments={tournaments} isPlaceholderData={isPlaceholderData} />
       )}

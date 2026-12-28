@@ -41,16 +41,14 @@ export function TournamentTablePageUI() {
           {t('createTournament')}
         </button>
       </div>
-      {searchParams && (
-        <TournamentFilter
-          searchParamsGetter={setSearchParams}
-          defaultValues={{
-            query: searchParams.query,
-            status: searchParams.status,
-          }}
-          resetPagination={resetPagination}
-        />
-      )}
+      <TournamentFilter
+        searchParamsGetter={setSearchParams}
+        defaultValues={{
+          query: searchParams.query,
+          status: searchParams.status,
+        }}
+        resetPagination={resetPagination}
+      />
       {tournaments && (
         <TournamentListTable
           tournaments={tournaments}
