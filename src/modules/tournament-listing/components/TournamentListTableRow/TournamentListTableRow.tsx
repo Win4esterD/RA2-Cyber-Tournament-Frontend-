@@ -6,14 +6,19 @@ import { LuCalendar } from 'react-icons/lu';
 import { stylesOfBadge } from '@/modules/tournament-listing/consts';
 import { determineTournamentStatus } from '@/modules/tournament-listing/utils/determineTournamentStatus';
 import type { LocaleTypeEnum } from '@/i18n/types/LocaleTypeEnum';
+import { useRouter } from '@/i18n/navigation';
 
 type TournamentListTableRowPropsType = {
   tournament: TournamentType;
   locale: LocaleTypeEnum;
 };
 
-export function TournamentListTableRow({ tournament, locale }: TournamentListTableRowPropsType) {
+export function TournamentListTableRow({
+  tournament,
+  locale,
+}: TournamentListTableRowPropsType) {
   const t = useTranslations('tournamentCard');
+  const { push } = useRouter();
   const {
     id,
     title,
@@ -27,7 +32,10 @@ export function TournamentListTableRow({ tournament, locale }: TournamentListTab
   const tournamentStatus = determineTournamentStatus(status, bracketsWereCreated);
 
   return (
-    <tr className="border-b border-[#1e2733] last:border-0 hover:bg-[#161d28] transition-colors group">
+    <tr
+      onClick={() => push(`/tournament/${id}`)}
+      className="border-b border-[#1e2733] last:border-0 hover:bg-[#161d28] transition-colors group hover:cursor-pointer"
+    >
       <td className="px-4 py-4">
         <Link href={`/tournament/${id}`}>
           <div className="font-medium text-slate-100 group-hover:text-red-400 transition-colors">
