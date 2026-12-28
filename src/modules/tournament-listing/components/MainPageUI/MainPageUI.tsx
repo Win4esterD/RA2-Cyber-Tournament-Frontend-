@@ -2,40 +2,22 @@
 import { MainPageBanner } from '@/modules/tournament-listing/components/MainPageBanner/MainPageBanner';
 import { TournamentFilter } from '@/modules/tournament-listing/components/TournamentFilter/TournamentFilter';
 import { TournamentGrid } from '@/modules/tournament-listing/components/TournamentGrid/TournamentGrid';
-import { useTournamentsList } from '@/modules/tournament-listing/hooks/useTournamentsList';
-import { useState, useEffect, useCallback } from 'react';
-import type { TournamentListingSearchParamsType } from '@/modules/tournament-listing/types/tournamentsListingTypes';
-import { useErrorStore } from '@/modules/shared/stores/ErrorStore';
 import { TournamentListPagination } from '@/modules/tournament-listing/components/TournamentListPagination/TournamentListPagination';
 import { Loader } from '@/modules/shared/ui/Loader/Loader';
+import { useTournamentListingSearchParams } from '@/modules/tournament-listing/hooks/useTournamentListingSearchParams';
 
 export function MainPageUI() {
-  const [searchParams, setSearchParams] = useState<TournamentListingSearchParamsType>({
-    status: 'all',
-    query: '',
-  });
-
-  const [page, setPage] = useState(1);
-
-  const setError = useErrorStore((state) => state.setError);
-
-  const { data, error, isPending, isPlaceholderData } = useTournamentsList(
-    searchParams,
+  const {
     page,
-  );
-  const totalPages = data?.totalPages;
-
-  const tournaments = data?.tournaments;
-
-  const resetPagination = useCallback(() => {
-    setPage(1);
-  }, []);
-
-  useEffect(() => {
-    if (error) {
-      setError(error);
-    }
-  }, [error, setError]);
+    setPage,
+    searchParams,
+    setSearchParams,
+    isPending,
+    isPlaceholderData,
+    resetPagination,
+    totalPages,
+    tournaments,
+  } = useTournamentListingSearchParams();
 
   return (
     <div>

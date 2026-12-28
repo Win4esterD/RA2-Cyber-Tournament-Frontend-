@@ -2,9 +2,24 @@
 import { LuTrophy } from 'react-icons/lu';
 import { useRouter } from '@/i18n/navigation';
 import { TournamentFilter } from '@/modules/tournament-listing/components/TournamentFilter/TournamentFilter';
+import { useTournamentListingSearchParams } from '@/modules/tournament-listing/hooks/useTournamentListingSearchParams';
+import { TournamentListTable } from '@/modules/tournament-listing/components/TournamentListTable/TournamentListTable';
 
 export function TournamentTablePageUI() {
   const { push } = useRouter();
+
+  const {
+    page,
+    setPage,
+    searchParams,
+    setSearchParams,
+    isPending,
+    isPlaceholderData,
+    resetPagination,
+    totalPages,
+    tournaments,
+  } = useTournamentListingSearchParams();
+
   return (
     <div>
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
@@ -22,7 +37,17 @@ export function TournamentTablePageUI() {
           Create tournament
         </button>
       </div>
-      {/* <TournamentFilter /> */}
+      {searchParams && (
+        <TournamentFilter
+          searchParamsGetter={setSearchParams}
+          defaultValues={{
+            query: searchParams.query,
+            status: searchParams.status,
+          }}
+          resetPagination={resetPagination}
+        />
+      )}
+      {tournaments && <TournamentListTable tournaments={tournaments} />}
     </div>
   );
 }
