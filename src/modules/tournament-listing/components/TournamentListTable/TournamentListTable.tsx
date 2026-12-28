@@ -1,11 +1,15 @@
 import { LuArrowUpDown } from 'react-icons/lu';
 import type { TournamentType } from '@/modules/tournaments';
+import { TournamentListTableRow } from '@/modules/tournament-listing/components/TournamentListTableRow/TournamentListTableRow';
+import { useParams } from 'next/navigation';
+import type { LocaleTypeEnum } from '@/i18n/types/LocaleTypeEnum';
 
 type TournamentListTablePropsType = {
   tournaments: TournamentType[];
 };
 
 export function TournamentListTable({ tournaments }: TournamentListTablePropsType) {
+  const { locale } = useParams();
   return (
     <div className="overflow-x-auto">
       <table className="w-full">
@@ -34,6 +38,15 @@ export function TournamentListTable({ tournaments }: TournamentListTablePropsTyp
             </th>
           </tr>
         </thead>
+        <tbody>
+          {tournaments.map((tournament) => (
+            <TournamentListTableRow
+              key={tournament.id}
+              tournament={tournament}
+              locale={locale as LocaleTypeEnum}
+            />
+          ))}
+        </tbody>
       </table>
     </div>
   );
