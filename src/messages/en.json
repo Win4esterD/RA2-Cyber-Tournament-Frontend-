@@ -232,6 +232,19 @@
     "pagination": {
       "previous": "< Prev",
       "next": "Next >"
+    },
+    "tablePage": {
+      "eyebrow": "All tournaments",
+      "title": "Tournament table",
+      "createTournament": "Create tournament"
+    },
+    "table": {
+      "headers": {
+        "tournament": "Tournament",
+        "format": "Format",
+        "status": "Status",
+        "date": "Date"
+      }
     }
   }
 }

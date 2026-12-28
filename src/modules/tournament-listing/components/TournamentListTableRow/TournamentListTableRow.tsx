@@ -1,3 +1,5 @@
+'use client';
+import { useTranslations } from 'next-intl';
 import type { TournamentType } from '@/modules/tournaments';
 import { Link } from '@/i18n/navigation';
 import { LuCalendar } from 'react-icons/lu';
@@ -11,6 +13,7 @@ type TournamentListTableRowPropsType = {
 };
 
 export function TournamentListTableRow({ tournament, locale }: TournamentListTableRowPropsType) {
+  const t = useTranslations('tournamentCard');
   const {
     id,
     title,
@@ -39,7 +42,11 @@ export function TournamentListTableRow({ tournament, locale }: TournamentListTab
         </span>
       </td>
       <td className="px-4 py-4">
-        <span className={stylesOfBadge[tournamentStatus]}>{tournamentStatus}</span>
+        {tournamentStatus && (
+          <span className={stylesOfBadge[tournamentStatus]}>
+            {t(`status.${tournamentStatus}`)}
+          </span>
+        )}
       </td>
       <td className="px-4 py-4 text-sm text-slate-400 whitespace-nowrap">
         <span className="flex items-center gap-1.5">

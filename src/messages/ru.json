@@ -232,6 +232,19 @@
     "pagination": {
       "previous": "< Пред.",
       "next": "След. >"
+    },
+    "tablePage": {
+      "eyebrow": "Все турниры",
+      "title": "Таблица турниров",
+      "createTournament": "Создать турнир"
+    },
+    "table": {
+      "headers": {
+        "tournament": "Турнир",
+        "format": "Формат",
+        "status": "Статус",
+        "date": "Дата"
+      }
     }
   }
 }
