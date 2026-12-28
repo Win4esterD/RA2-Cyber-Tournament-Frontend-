@@ -12,9 +12,5 @@ export function determineTournamentStatus(
     return 'ONGOING';
   }
 
-  if (!bracketsWereCreated) {
-    return 'REGISTRATION';
-  }
-
   return 'REGISTRATION';
 }
